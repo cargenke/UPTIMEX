@@ -63,7 +63,12 @@ class SyncScreen extends ConsumerWidget {
       ),
       body: PageBackground(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.xl).withSafeBottom(context),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ).withSafeBottom(context),
           children: [
             const SyncBanner(),
             if (s.sessionPaused) ...[

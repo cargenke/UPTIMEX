@@ -11,6 +11,7 @@ import 'package:uptimex/data/local/memory_local_store.dart';
 import 'package:uptimex/data/repositories/auth_repository_impl.dart';
 import 'package:uptimex/domain/entities/user.dart';
 import 'package:uptimex/domain/repositories/auth_repository.dart';
+import 'package:uptimex/domain/sync/sync_models.dart';
 import 'package:uptimex/features/auth/application/auth_controller.dart';
 import 'package:uptimex/router.dart';
 
@@ -97,6 +98,38 @@ void main() {
       when(() => repo.cachedUser()).thenAnswer((_) async => jane);
       final s = await settle(makeContainer()) as Authenticated;
       expect((s.user, s.profileStale), (jane, true));
+    });
+
+    group('"Remember me" off, next app start', () {
+      setUp(() async {
+        await store.writeSetting(kSessionOnlySetting, '1');
+        when(() => repo.hasToken()).thenAnswer((_) async => true);
+        when(() => repo.cachedUser()).thenAnswer((_) async => jane);
+        when(() => repo.me()).thenAnswer((_) async => const Err(NetworkFailure(NetworkIssue.noConnection)));
+      });
+
+      test('signs out when nothing is waiting to upload', () async {
+        final s = await settle(makeContainer());
+        expect(s, isA<Unauthenticated>());
+        verify(() => repo.clearLocalSession()).called(1);
+      });
+
+      test('keeps the session while the technician has unsent work (no signal needed)', () async {
+        await store.addToOutbox(
+          OutboxItem(
+            id: 'a',
+            seq: 0,
+            userId: jane.id,
+            jobId: '7',
+            kind: MutationKind.start,
+            payload: const {},
+            localTimestamp: DateTime(2026, 11, 27),
+          ),
+        );
+        final s = await settle(makeContainer());
+        expect(s, isA<Authenticated>());
+        verifyNever(() => repo.clearLocalSession());
+      });
     });
   });
 

@@ -8,7 +8,8 @@ plugins {
 }
 
 // Release signing is read from android/key.properties (never committed).
-// Without it, release builds fall back to debug signing so `flutter run --release` works.
+// Without it, dev/staging release builds fall back to debug signing so
+// `flutter run --release` works; a prod release build fails instead (below).
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -95,4 +96,16 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// A store (prod) build must never be debug-signed by accident.
+gradle.taskGraph.whenReady {
+    val prodRelease = allTasks.any { t ->
+        (t.name.startsWith("assemble") || t.name.startsWith("bundle")) && t.name.endsWith("ProdRelease")
+    }
+    if (prodRelease && !keystorePropertiesFile.exists()) {
+        throw GradleException(
+            "android/key.properties is missing: prod release builds must be signed with the release key.",
+        )
+    }
 }

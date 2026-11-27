@@ -169,6 +169,7 @@ Future<void> addPhotos(
   final batch = await showModalBottomSheet<({List<PhotoUpload> photos, String caption})>(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     builder: (_) => AddPhotosSheet(photos: picked),
   );

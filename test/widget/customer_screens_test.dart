@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -185,6 +186,32 @@ void main() {
       find.text("Request FSJ-202611-0031 sent. You'll see each update here as our team picks it up."),
       findsOneWidget,
     );
+  });
+
+  testWidgets('back on a form: leaves at once when empty, asks before throwing typed text away', (tester) async {
+    final router = await open(tester, AppRoutes.customerHome);
+    unawaited(router.push(AppRoutes.customerRaise('7', 'service')));
+    await settle(tester);
+    // Nothing typed: back just leaves.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.byKey(const Key('raise.body')), findsNothing);
+
+    unawaited(router.push(AppRoutes.customerRaise('7', 'service')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('raise.description')), 'Generator will not start');
+    await tester.binding.handlePopRoute();
+    await settle(tester, 3);
+    expect(find.text('Discard your changes?'), findsOneWidget);
+    await tester.tap(find.text('Keep editing'));
+    await settle(tester, 3);
+    expect(find.text('Generator will not start'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await settle(tester, 3);
+    await tester.tap(find.byKey(const Key('discardChanges.confirm')));
+    await settle(tester);
+    expect(find.byKey(const Key('raise.body')), findsNothing);
   });
 
   testWidgets('the server asks for billing the unit page did not: the choice appears with its message', (

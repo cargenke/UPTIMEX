@@ -16,6 +16,7 @@ import 'package:uptimex/core/widgets/empty_state.dart';
 import 'package:uptimex/core/widgets/error_view.dart';
 import 'package:uptimex/core/widgets/primary_button.dart';
 import 'package:uptimex/core/widgets/status_banner.dart';
+import 'package:uptimex/core/widgets/unsaved_changes_guard.dart';
 import 'package:uptimex/features/customer/application/customer_providers.dart';
 import 'package:uptimex/features/customer/data/customer_api.dart';
 import 'package:uptimex/features/customer/domain/customer_models.dart';
@@ -39,7 +40,10 @@ Future<void> showDocumentActionSheet(BuildContext context, RequestDetail request
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
+      // A drag would close it without asking; back and the barrier ask first (below).
+      enableDrag: false,
       builder: (_) => _DocumentActionSheet(request: request, action: action),
     );
 
@@ -110,59 +114,62 @@ class _DocumentActionSheetState extends ConsumerState<_DocumentActionSheet> {
     final theme = Theme.of(context);
     final online = ref.watch(customerOnlineProvider);
     final enabled = !_busy;
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: ListView(
-          key: Key('action.${widget.action.name}'),
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
-          children: [
-            Text(_accept ? l10n.proposalAcceptTitle : l10n.quoteConfirmTitle, style: theme.textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.sm),
-            Text(_accept ? l10n.proposalAcceptBody : l10n.quoteConfirmBody, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: AppSpacing.lg),
-            if (_error != null) ...[
-              StatusBanner(
-                key: const Key('action.error'),
-                tone: BannerTone.danger,
-                icon: LucideIcons.circleAlert,
-                title: _error!,
+    return UnsavedChangesGuard(
+      isDirty: () => !_busy && (_note.text.trim().isNotEmpty || _files.isNotEmpty),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: SafeArea(
+          child: ListView(
+            key: Key('action.${widget.action.name}'),
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
+            children: [
+              Text(_accept ? l10n.proposalAcceptTitle : l10n.quoteConfirmTitle, style: theme.textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.sm),
+              Text(_accept ? l10n.proposalAcceptBody : l10n.quoteConfirmBody, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: AppSpacing.lg),
+              if (_error != null) ...[
+                StatusBanner(
+                  key: const Key('action.error'),
+                  tone: BannerTone.danger,
+                  icon: LucideIcons.circleAlert,
+                  title: _error!,
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              AttachmentsField(
+                files: _files,
+                limits: widget.request.filesAllowed,
+                enabled: enabled,
+                onChanged: (f) => setState(() => _files = f),
+                onError: (e) => setState(() => _error = e),
               ),
               const SizedBox(height: AppSpacing.md),
+              TextField(
+                key: const Key('action.note'),
+                controller: _note,
+                enabled: enabled,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: 1000,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(labelText: l10n.noteLabel, alignLabelWithHint: true),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              PrimaryButton(
+                key: const Key('action.send'),
+                label: _accept ? l10n.proposalAcceptAction : l10n.quoteConfirmAction,
+                busyLabel: l10n.requestSending,
+                icon: _accept ? LucideIcons.fileSignature : LucideIcons.fileCheck,
+                busy: _busy,
+                onPressed: online ? () => unawaited(_send(l10n)) : null,
+              ),
+              if (!online) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(l10n.offlineSendDisabled, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+              ],
             ],
-            AttachmentsField(
-              files: _files,
-              limits: widget.request.filesAllowed,
-              enabled: enabled,
-              onChanged: (f) => setState(() => _files = f),
-              onError: (e) => setState(() => _error = e),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TextField(
-              key: const Key('action.note'),
-              controller: _note,
-              enabled: enabled,
-              minLines: 2,
-              maxLines: 5,
-              maxLength: 1000,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l10n.noteLabel, alignLabelWithHint: true),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            PrimaryButton(
-              key: const Key('action.send'),
-              label: _accept ? l10n.proposalAcceptAction : l10n.quoteConfirmAction,
-              busyLabel: l10n.requestSending,
-              icon: _accept ? LucideIcons.fileSignature : LucideIcons.fileCheck,
-              busy: _busy,
-              onPressed: online ? () => unawaited(_send(l10n)) : null,
-            ),
-            if (!online) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(l10n.offlineSendDisabled, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
-            ],
-          ],
+          ),
         ),
       ),
     );
@@ -268,32 +275,41 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       _phoneFilled = true;
       _phone.text = o.defaultPhone;
     }
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.feedbackTitle)),
-      body: switch (options) {
-        // The server only accepts a branch and a topic from these lists, so with
-        // either one empty the form could never be sent.
-        AsyncValue(value: final o?) when o.branches.isEmpty || o.classifications.isEmpty => EmptyState(
-          key: const Key('feedback.unavailable'),
-          icon: LucideIcons.messageSquareOff,
-          title: l10n.feedbackUnavailable,
-          detail: l10n.feedbackUnavailableDetail,
-          action: OutlinedButton(
-            onPressed: () => ref.invalidate(feedbackOptionsProvider),
-            child: Text(l10n.feedbackTryAgain),
+    return UnsavedChangesGuard(
+      isDirty: () =>
+          !_busy &&
+          (_rating != null ||
+              _hasCompliment ||
+              _hasComplaint ||
+              _compliment.text.trim().isNotEmpty ||
+              _complaint.text.trim().isNotEmpty),
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.feedbackTitle)),
+        body: switch (options) {
+          // The server only accepts a branch and a topic from these lists, so with
+          // either one empty the form could never be sent.
+          AsyncValue(value: final o?) when o.branches.isEmpty || o.classifications.isEmpty => EmptyState(
+            key: const Key('feedback.unavailable'),
+            icon: LucideIcons.messageSquareOff,
+            title: l10n.feedbackUnavailable,
+            detail: l10n.feedbackUnavailableDetail,
+            action: OutlinedButton(
+              onPressed: () => ref.invalidate(feedbackOptionsProvider),
+              child: Text(l10n.feedbackTryAgain),
+            ),
           ),
-        ),
-        AsyncValue(value: final o?) => _form(context, l10n, o),
-        AsyncValue(error: final e?) => Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: ErrorView(
-            error: e,
-            title: l10n.feedbackOptionsFailed,
-            onRetry: () => ref.invalidate(feedbackOptionsProvider),
+          AsyncValue(value: final o?) => _form(context, l10n, o),
+          AsyncValue(error: final e?) => Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: ErrorView(
+              error: e,
+              title: l10n.feedbackOptionsFailed,
+              onRetry: () => ref.invalidate(feedbackOptionsProvider),
+            ),
           ),
-        ),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+          _ => const Center(child: CircularProgressIndicator()),
+        },
+      ),
     );
   }
 

@@ -13,6 +13,7 @@ import 'package:uptimex/domain/entities/user.dart';
 import 'package:uptimex/features/customer/data/customer_files.dart';
 import 'package:uptimex/features/customer/data/customer_session_repository.dart';
 import 'package:uptimex/features/customer/domain/customer_account.dart';
+import 'package:uptimex/features/technician/sync/application/sync_providers.dart';
 
 @immutable
 sealed class AuthState {
@@ -87,9 +88,10 @@ class AuthController extends Notifier<AuthState> {
   /// One account at a time: a saved technician session wins, then a customer one.
   Future<void> _restore() async {
     final repo = ref.read(authRepositoryProvider);
-    if (await _readSetting(kSessionOnlySetting) == '1') {
+    if (await _readSetting(kSessionOnlySetting) == '1' && !await _technicianHasUnsentWork()) {
       // Signed in without "Remember me": this is a new app start, so that session ends.
-      // A technician's unsent queue stays, filed under them, for their next sign-in.
+      // (Not while a technician has unsent work: Android often closes the app while the
+      // camera is open, and signing back in needs signal they may not have.)
       await repo.clearLocalSession();
       await ref.read(customerSessionRepositoryProvider).clearLocalSession();
       await _clearSessionData();
@@ -100,6 +102,21 @@ class AuthController extends Notifier<AuthState> {
     if (await repo.hasToken()) return _restoreTechnician();
     if (await ref.read(customerSessionRepositoryProvider).hasToken()) return _restoreCustomer();
     _set(const Unauthenticated());
+  }
+
+  /// A saved technician session with changes or photos still waiting to upload.
+  Future<bool> _technicianHasUnsentWork() async {
+    try {
+      final repo = ref.read(authRepositoryProvider);
+      if (!await repo.hasToken()) return false;
+      final user = await repo.cachedUser();
+      if (user == null) return false;
+      final store = ref.read(localStoreProvider);
+      final key = userKeyFor(user);
+      return (await store.outbox(key)).isNotEmpty || (await store.media(key)).isNotEmpty;
+    } on Object {
+      return false;
+    }
   }
 
   Future<void> _restoreTechnician() async {

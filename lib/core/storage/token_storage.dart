@@ -17,10 +17,10 @@ class SecureTokenStorage implements TokenStorage {
     : _storage =
           storage ??
           const FlutterSecureStorage(
-            // first_unlock lets background sync (Phase 6) read the token while
-            // the phone is locked.
+            // first_unlock lets background sync read the token while the phone is
+            // locked; "this device" keeps it out of backups and phone-to-phone transfers.
             iOptions: IOSOptions(
-              accessibility: KeychainAccessibility.first_unlock,
+              accessibility: KeychainAccessibility.first_unlock_this_device,
             ),
           );
 
@@ -40,6 +40,16 @@ class SecureTokenStorage implements TokenStorage {
     if (_loaded) return _cached;
     _cached = await _storage.read(key: _key);
     _loaded = true;
+    // Tokens saved by older versions used plain first_unlock (the plugin still finds
+    // them). Saving once moves them to this-device-only.
+    final token = _cached;
+    if (token != null) {
+      try {
+        await _storage.write(key: _key, value: token);
+      } on Object {
+        // Best effort: the token still works where it is.
+      }
+    }
     return _cached;
   }
 

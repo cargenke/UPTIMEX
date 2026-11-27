@@ -817,6 +817,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepSigning => 'Keep signing';
 
   @override
+  String get discardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get discardChangesBody => 'What you\'ve entered here hasn\'t been sent and will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
   String get signatureLoadFailed => 'Couldn\'t load the signature.';
 
   @override

@@ -14,6 +14,7 @@ import 'package:uptimex/core/widgets/error_view.dart';
 import 'package:uptimex/core/widgets/primary_button.dart';
 import 'package:uptimex/core/widgets/section_card.dart';
 import 'package:uptimex/core/widgets/status_banner.dart';
+import 'package:uptimex/core/widgets/unsaved_changes_guard.dart';
 import 'package:uptimex/features/auth/application/auth_controller.dart';
 import 'package:uptimex/features/customer/application/customer_providers.dart';
 import 'package:uptimex/features/customer/data/customer_api.dart';
@@ -89,7 +90,18 @@ class _OrderPartsScreenState extends ConsumerState<OrderPartsScreen> {
     final account = auth is CustomerSignedIn ? auth.account : null;
     _contactName = TextEditingController(text: account?.name ?? '');
     _contactPhone = TextEditingController(text: account?.phone ?? '');
+    _initialContact = (_contactName.text, _contactPhone.text);
   }
+
+  late final (String, String) _initialContact;
+
+  /// A cart, notes or visit details that back would throw away.
+  bool get _dirty =>
+      !_busy &&
+      (_items.isNotEmpty ||
+          _notes.text.trim().isNotEmpty ||
+          _date != null ||
+          (_contactName.text, _contactPhone.text) != _initialContact);
 
   @override
   void dispose() {
@@ -230,38 +242,42 @@ class _OrderPartsScreenState extends ConsumerState<OrderPartsScreen> {
     final loading = me.value == null || (_onUnit && unit == null);
     final error = me.error ?? unitAsync?.error;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(_onUnit ? l10n.navOrderUnits : title),
-            if (unit?.unit.name case final n?) Text(n, style: Theme.of(context).textTheme.bodySmall),
-          ],
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_onUnit ? l10n.navOrderUnits : title, maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (unit?.unit.name case final n?)
+                Text(n, style: Theme.of(context).textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
+          ),
         ),
+        body: switch ((loading, error)) {
+          (true, final Object e) => Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: ErrorView(
+              error: e,
+              onRetry: () {
+                ref.invalidate(customerMeProvider);
+                if (widget.unitId case final id?) ref.invalidate(unitProvider(id));
+              },
+            ),
+          ),
+          (true, _) => const Center(child: CircularProgressIndicator()),
+          _ when !allowed || lines.isEmpty => Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: StatusBanner(
+              tone: BannerTone.neutral,
+              icon: LucideIcons.package,
+              title: lines.isEmpty ? l10n.orderNoLines : l10n.orderUnavailable,
+            ),
+          ),
+          _ => _form(context, l10n, lines, online, unit),
+        },
       ),
-      body: switch ((loading, error)) {
-        (true, final Object e) => Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: ErrorView(
-            error: e,
-            onRetry: () {
-              ref.invalidate(customerMeProvider);
-              if (widget.unitId case final id?) ref.invalidate(unitProvider(id));
-            },
-          ),
-        ),
-        (true, _) => const Center(child: CircularProgressIndicator()),
-        _ when !allowed || lines.isEmpty => Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: StatusBanner(
-            tone: BannerTone.neutral,
-            icon: LucideIcons.package,
-            title: lines.isEmpty ? l10n.orderNoLines : l10n.orderUnavailable,
-          ),
-        ),
-        _ => _form(context, l10n, lines, online, unit),
-      },
     );
   }
 

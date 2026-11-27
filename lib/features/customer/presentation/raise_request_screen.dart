@@ -15,6 +15,7 @@ import 'package:uptimex/core/utils/insets.dart';
 import 'package:uptimex/core/widgets/error_view.dart';
 import 'package:uptimex/core/widgets/primary_button.dart';
 import 'package:uptimex/core/widgets/status_banner.dart';
+import 'package:uptimex/core/widgets/unsaved_changes_guard.dart';
 import 'package:uptimex/features/auth/application/auth_controller.dart';
 import 'package:uptimex/features/customer/application/customer_providers.dart';
 import 'package:uptimex/features/customer/data/customer_api.dart';
@@ -158,7 +159,19 @@ class _RaiseRequestScreenState extends ConsumerState<RaiseRequestScreen> {
     final account = auth is CustomerSignedIn ? auth.account : null;
     _contactName = TextEditingController(text: account?.name ?? '');
     _contactPhone = TextEditingController(text: account?.phone ?? '');
+    _initialContact = (_contactName.text, _contactPhone.text);
   }
+
+  late final (String, String) _initialContact;
+
+  /// Anything typed or chosen that back would throw away.
+  bool get _dirty =>
+      !_busy &&
+      (_description.text.trim().isNotEmpty ||
+          _billing != null ||
+          _machineDown ||
+          _date != null ||
+          (_contactName.text, _contactPhone.text) != _initialContact);
 
   @override
   void dispose() {
@@ -261,128 +274,132 @@ class _RaiseRequestScreenState extends ConsumerState<RaiseRequestScreen> {
     final theme = Theme.of(context);
     final asksBilling = card.asksBilling || _forceBilling;
     final enabled = !_busy;
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.raiseTitle(card.label)),
-            if (unit.value?.unit.name case final n?) Text(n, style: theme.textTheme.bodySmall),
-          ],
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.raiseTitle(card.label), maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (unit.value?.unit.name case final n?)
+                Text(n, style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
+          ),
         ),
-      ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          key: const Key('raise.body'),
-          padding: const EdgeInsets.all(AppSpacing.lg).withSafeBottom(context),
-          children: [
-            const CustomerOfflineBanner(),
-            if (_formError != null) ...[
-              StatusBanner(
-                key: const Key('raise.error'),
-                tone: BannerTone.danger,
-                icon: LucideIcons.circleAlert,
-                title: _formError!,
-              ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-            if (card.hint case final h? when h.isNotEmpty) ...[
-              Text(h, style: theme.textTheme.bodyMedium?.copyWith(color: context.brandColors.mutedText)),
-              const SizedBox(height: AppSpacing.lg),
-            ],
-            TextFormField(
-              key: const Key('raise.description'),
-              controller: _description,
-              enabled: enabled,
-              minLines: 4,
-              maxLines: 10,
-              maxLength: kDescriptionMax,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.raiseDescriptionLabel,
-                hintText: l10n.raiseDescriptionHint,
-                alignLabelWithHint: true,
-                errorText: _fieldErrors['description'],
-                errorMaxLines: 3,
-              ),
-              validator: (v) {
-                final t = v?.trim() ?? '';
-                if (t.isEmpty) return l10n.raiseDescriptionRequired;
-                if (t.length < kDescriptionMin) return l10n.raiseDescriptionShort;
-                return null;
-              },
-            ),
-            if (card.isRepair)
-              SwitchListTile(
-                key: const Key('raise.machineDown'),
-                contentPadding: EdgeInsets.zero,
-                value: _machineDown,
-                onChanged: enabled ? (v) => setState(() => _machineDown = v) : null,
-                title: Text(l10n.raiseMachineDown),
-                subtitle: Text(l10n.raiseMachineDownHint),
-              ),
-            if (asksBilling) ...[
-              const SizedBox(height: AppSpacing.lg),
-              Text(l10n.raiseBillingTitle, style: theme.textTheme.titleSmall),
-              const SizedBox(height: AppSpacing.sm),
-              SegmentedButton<String>(
-                key: const Key('raise.billing'),
-                emptySelectionAllowed: true,
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: 'amc',
-                    icon: const Icon(LucideIcons.shieldCheck, size: 18),
-                    label: Text(l10n.raiseBillingAmc),
-                  ),
-                  ButtonSegment(
-                    value: 'paid',
-                    icon: const Icon(LucideIcons.receipt, size: 18),
-                    label: Text(l10n.raiseBillingPaid),
-                  ),
-                ],
-                selected: {?_billing},
-                onSelectionChanged: enabled
-                    ? (s) => setState(() {
-                        _billing = s.firstOrNull;
-                        _fieldErrors = {..._fieldErrors}..remove('billing');
-                      })
-                    : null,
-              ),
-              if (_fieldErrors['billing'] case final e?)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.xs),
-                  child: Text(
-                    e,
-                    key: const Key('raise.billingError'),
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
-                  ),
+        body: Form(
+          key: _formKey,
+          child: ListView(
+            key: const Key('raise.body'),
+            padding: const EdgeInsets.all(AppSpacing.lg).withSafeBottom(context),
+            children: [
+              const CustomerOfflineBanner(),
+              if (_formError != null) ...[
+                StatusBanner(
+                  key: const Key('raise.error'),
+                  tone: BannerTone.danger,
+                  icon: LucideIcons.circleAlert,
+                  title: _formError!,
                 ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              if (card.hint case final h? when h.isNotEmpty) ...[
+                Text(h, style: theme.textTheme.bodyMedium?.copyWith(color: context.brandColors.mutedText)),
+                const SizedBox(height: AppSpacing.lg),
+              ],
+              TextFormField(
+                key: const Key('raise.description'),
+                controller: _description,
+                enabled: enabled,
+                minLines: 4,
+                maxLines: 10,
+                maxLength: kDescriptionMax,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: l10n.raiseDescriptionLabel,
+                  hintText: l10n.raiseDescriptionHint,
+                  alignLabelWithHint: true,
+                  errorText: _fieldErrors['description'],
+                  errorMaxLines: 3,
+                ),
+                validator: (v) {
+                  final t = v?.trim() ?? '';
+                  if (t.isEmpty) return l10n.raiseDescriptionRequired;
+                  if (t.length < kDescriptionMin) return l10n.raiseDescriptionShort;
+                  return null;
+                },
+              ),
+              if (card.isRepair)
+                SwitchListTile(
+                  key: const Key('raise.machineDown'),
+                  contentPadding: EdgeInsets.zero,
+                  value: _machineDown,
+                  onChanged: enabled ? (v) => setState(() => _machineDown = v) : null,
+                  title: Text(l10n.raiseMachineDown),
+                  subtitle: Text(l10n.raiseMachineDownHint),
+                ),
+              if (asksBilling) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Text(l10n.raiseBillingTitle, style: theme.textTheme.titleSmall),
+                const SizedBox(height: AppSpacing.sm),
+                SegmentedButton<String>(
+                  key: const Key('raise.billing'),
+                  emptySelectionAllowed: true,
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: 'amc',
+                      icon: const Icon(LucideIcons.shieldCheck, size: 18),
+                      label: Text(l10n.raiseBillingAmc),
+                    ),
+                    ButtonSegment(
+                      value: 'paid',
+                      icon: const Icon(LucideIcons.receipt, size: 18),
+                      label: Text(l10n.raiseBillingPaid),
+                    ),
+                  ],
+                  selected: {?_billing},
+                  onSelectionChanged: enabled
+                      ? (s) => setState(() {
+                          _billing = s.firstOrNull;
+                          _fieldErrors = {..._fieldErrors}..remove('billing');
+                        })
+                      : null,
+                ),
+                if (_fieldErrors['billing'] case final e?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: Text(
+                      e,
+                      key: const Key('raise.billingError'),
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                    ),
+                  ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              VisitDetailsFields(
+                date: _date,
+                onDate: (d) => setState(() => _date = d),
+                contactName: _contactName,
+                contactPhone: _contactPhone,
+                enabled: enabled,
+                errors: _fieldErrors,
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              PrimaryButton(
+                key: const Key('raise.submit'),
+                label: l10n.raiseSubmit,
+                busyLabel: l10n.raiseSending,
+                icon: LucideIcons.send,
+                busy: _busy,
+                onPressed: online ? () => unawaited(_submit(card)) : null,
+              ),
+              if (!online) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(l10n.offlineSendDisabled, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+              ],
             ],
-            const SizedBox(height: AppSpacing.lg),
-            VisitDetailsFields(
-              date: _date,
-              onDate: (d) => setState(() => _date = d),
-              contactName: _contactName,
-              contactPhone: _contactPhone,
-              enabled: enabled,
-              errors: _fieldErrors,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            PrimaryButton(
-              key: const Key('raise.submit'),
-              label: l10n.raiseSubmit,
-              busyLabel: l10n.raiseSending,
-              icon: LucideIcons.send,
-              busy: _busy,
-              onPressed: online ? () => unawaited(_submit(card)) : null,
-            ),
-            if (!online) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(l10n.offlineSendDisabled, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
-            ],
-          ],
+          ),
         ),
       ),
     );

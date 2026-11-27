@@ -67,6 +67,8 @@ class _ForgotPasswordDialogState extends ConsumerState<_ForgotPasswordDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
+      // Keyboard up in landscape, or large text: scroll instead of overflowing.
+      scrollable: true,
       key: const Key('forgot.dialog'),
       title: Text(l10n.forgotPasswordTitle),
       content: Form(

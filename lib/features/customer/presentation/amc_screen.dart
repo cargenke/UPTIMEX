@@ -126,8 +126,9 @@ class _AmcScreenState extends ConsumerState<AmcScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.amcTitle),
-            if (o?.unitName case final n?) Text(n, style: Theme.of(context).textTheme.bodySmall),
+            Text(l10n.amcTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+            if (o?.unitName case final n?)
+              Text(n, style: Theme.of(context).textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
           ],
         ),
       ),

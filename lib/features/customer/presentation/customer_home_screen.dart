@@ -167,13 +167,18 @@ class _Counts extends StatelessWidget {
       (l10n.homeOpenBreakdowns, overview.openBreakdowns, LucideIcons.siren),
       (l10n.homeCompleted90, overview.completed90Days, LucideIcons.circleCheck),
     ];
-    return GridView.count(
-      crossAxisCount: 2,
+    // Tile height follows the text size (a fixed aspect ratio overflowed on small
+    // phones and with large text).
+    final scale = MediaQuery.textScalerOf(context);
+    return GridView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: AppSpacing.sm,
-      crossAxisSpacing: AppSpacing.sm,
-      childAspectRatio: 2.2,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: AppSpacing.sm,
+        crossAxisSpacing: AppSpacing.sm,
+        mainAxisExtent: AppSpacing.md * 2 + scale.scale(30) + scale.scale(18) + 4,
+      ),
       children: [
         for (final (label, value, icon) in tiles)
           Card(

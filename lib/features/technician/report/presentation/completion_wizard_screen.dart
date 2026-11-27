@@ -199,23 +199,34 @@ class _CompletionWizardScreenState extends ConsumerState<CompletionWizardScreen>
           i.field!: fieldErrorText(l10n, i),
     };
 
+    // System back (gesture or button) goes to the previous step, like the on-screen
+    // Back; from the first step it leaves. The app-bar arrow always leaves. The draft
+    // is saved on this phone either way.
     return PopScope(
+      canPop: index == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) unawaited(_ctrl.flush());
+        if (didPop) {
+          unawaited(_ctrl.flush());
+        } else if (!state.submitting) {
+          _go(index - 1, steps);
+        }
       },
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           shape: const Border(),
           flexibleSpace: const AppBarPhoto(AppImages.activeJobsHeader),
+          leading: BackButton(key: const Key('complete.leave'), onPressed: () => Navigator.of(context).pop()),
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.completeTitle),
+              Text(l10n.completeTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
               Text(
                 l10n.stepCounter(index + 1, steps.length, step.label(l10n)),
                 key: const Key('complete.stepCounter'),
                 style: Theme.of(context).textTheme.bodySmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),

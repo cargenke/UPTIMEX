@@ -136,6 +136,7 @@ Future<bool?> _confirmOtherDay(BuildContext context, DateTime day) {
 Future<String?> showPauseReasonSheet(BuildContext context) => showModalBottomSheet<String>(
   context: context,
   isScrollControlled: true,
+  useSafeArea: true,
   showDragHandle: true,
   builder: (_) => const PauseReasonSheet(),
 );

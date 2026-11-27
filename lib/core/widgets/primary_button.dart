@@ -34,7 +34,7 @@ class PrimaryButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Text(busyLabel ?? label),
+              Flexible(child: Text(busyLabel ?? label, overflow: TextOverflow.ellipsis)),
             ],
           )
         : Row(

@@ -78,6 +78,14 @@ void main() {
       expect(buildMapsUri(latitude: -1.3, longitude: 36.8)?.queryParameters['query'], '-1.3,36.8');
       expect(buildMapsUri(query: 'Mombasa Rd, Nairobi')?.queryParameters['query'], 'Mombasa Rd, Nairobi');
       expect(buildMapsUri(mapsUrl: 'javascript:alert(1)'), isNull);
+      expect(buildMapsUri(mapsUrl: 'https://www.google.co.ke/maps/place/x')?.host, 'www.google.co.ke');
+      expect(buildMapsUri(mapsUrl: 'geo:-1.3,36.8')?.scheme, 'geo');
+      // Not a map link: another site, plain http, or a look-alike host.
+      expect(buildMapsUri(mapsUrl: 'https://evil.example/maps'), isNull);
+      expect(buildMapsUri(mapsUrl: 'http://maps.google.com/?q=x'), isNull);
+      expect(buildMapsUri(mapsUrl: 'https://maps.google.com.evil.example/'), isNull);
+      // ...but coordinates still give a working link.
+      expect(buildMapsUri(mapsUrl: 'https://evil.example', latitude: 1, longitude: 2)?.host, 'www.google.com');
       expect(buildMapsUri(), isNull);
     });
 

@@ -62,6 +62,7 @@ class _PartsCatalogueScreenState extends ConsumerState<PartsCatalogueScreen> {
     final added = await showModalBottomSheet<WriteOutcome>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       builder: (_) => _QuantitySheet(jobId: widget.jobId, jobNumber: widget.jobNumber, item: item),
     );
@@ -85,7 +86,8 @@ class _PartsCatalogueScreenState extends ConsumerState<PartsCatalogueScreen> {
       appBar: AppBar(
         title: Text(l10n.addPartTitle),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(72),
+          // Grows with the text size, so the search field never overflows the bar.
+          preferredSize: Size.fromHeight(MediaQuery.textScalerOf(context).scale(48) + AppSpacing.md + 12),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.md),
             child: TextField(
@@ -224,7 +226,7 @@ class _QuantitySheetState extends ConsumerState<_QuantitySheet> {
         : null;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,

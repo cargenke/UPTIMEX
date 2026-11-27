@@ -1525,6 +1525,24 @@ abstract class AppLocalizations {
   /// **'Keep signing'**
   String get keepSigning;
 
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ve entered here hasn\'t been sent and will be lost.'**
+  String get discardChangesBody;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
   /// No description provided for @signatureLoadFailed.
   ///
   /// In en, this message translates to:

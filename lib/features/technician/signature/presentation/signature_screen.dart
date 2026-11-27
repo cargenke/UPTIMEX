@@ -122,8 +122,9 @@ class _SignatureScreenState extends ConsumerState<SignatureScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                SizedBox(
-                  height: 20,
+                // At least one line high (so the buttons don't jump), taller if the text wraps.
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 20),
                   child: tooShort
                       ? Text(
                           l10n.signatureTooShort,

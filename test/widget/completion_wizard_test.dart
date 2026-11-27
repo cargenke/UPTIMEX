@@ -165,6 +165,19 @@ void main() {
     expect(find.byType(CompletionWizardScreen), findsNothing);
   });
 
+  testWidgets('system back goes to the previous step, then leaves from the first', (tester) async {
+    await open(tester);
+    await next(tester);
+    expect(counter(tester), startsWith('Step 2 of'));
+    await tester.binding.handlePopRoute();
+    await settle(tester, 3);
+    expect(counter(tester), startsWith('Step 1 of'));
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.byKey(const Key('complete.stepCounter')), findsNothing);
+    expect(find.text('open'), findsOneWidget);
+  });
+
   testWidgets('Review lists what is missing; Fix jumps to the step and shows the field error', (tester) async {
     await open(tester);
     for (var i = 0; i < 5; i++) {

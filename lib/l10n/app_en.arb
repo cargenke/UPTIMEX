@@ -482,6 +482,9 @@
   "discardSignatureTitle": "Discard this signature?",
   "discardSignatureBody": "The customer's signature hasn't been saved yet.",
   "keepSigning": "Keep signing",
+  "discardChangesTitle": "Discard your changes?",
+  "discardChangesBody": "What you've entered here hasn't been sent and will be lost.",
+  "keepEditing": "Keep editing",
   "signatureLoadFailed": "Couldn't load the signature.",
   "signedBy": "Signed by {name}",
   "@signedBy": {

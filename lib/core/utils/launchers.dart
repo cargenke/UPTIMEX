@@ -8,10 +8,8 @@ Uri? buildMapsUri({
   double? longitude,
   String? query,
 }) {
-  final direct = mapsUrl == null ? null : Uri.tryParse(mapsUrl);
-  if (direct != null && (direct.scheme == 'https' || direct.scheme == 'http' || direct.scheme == 'geo')) {
-    return direct;
-  }
+  final direct = mapsUrl == null ? null : Uri.tryParse(mapsUrl.trim());
+  if (direct != null && isTrustedMapsUri(direct)) return direct;
   if (latitude != null && longitude != null) {
     return Uri.https('www.google.com', '/maps/search/', {
       'api': '1',
@@ -26,6 +24,26 @@ Uri? buildMapsUri({
     });
   }
   return null;
+}
+
+/// Only real map links are opened from server data: `geo:`, or https on a known map
+/// host. Anything else (another site, plain http) falls back to coordinates/address.
+bool isTrustedMapsUri(Uri uri) {
+  if (uri.scheme == 'geo') return true;
+  if (uri.scheme != 'https' || uri.hasPort && uri.port != 443) return false;
+  final host = uri.host.toLowerCase();
+  final path = uri.path.toLowerCase();
+  // google.com, google.co.ke, ... with a /maps path; maps.google.*; short links; Apple; Waze.
+  final google = RegExp(r'^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$').hasMatch(host);
+  final mapsGoogle = RegExp(r'^maps\.google\.[a-z]{2,3}(\.[a-z]{2})?$').hasMatch(host);
+  return (google && path.startsWith('/maps')) ||
+      mapsGoogle ||
+      host == 'maps.app.goo.gl' ||
+      (host == 'goo.gl' && path.startsWith('/maps')) ||
+      host == 'maps.apple.com' ||
+      host == 'waze.com' ||
+      host == 'www.waze.com' ||
+      host == 'ul.waze.com';
 }
 
 /// `tel:` link with spaces and punctuation removed. Null unless it looks like a number.

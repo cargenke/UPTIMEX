@@ -537,6 +537,7 @@ class _DetailBody extends StatelessWidget {
         context: context,
         showDragHandle: true,
         isScrollControlled: true,
+        useSafeArea: true,
         builder: (sheet) {
           final theme = Theme.of(sheet);
           return SafeArea(
