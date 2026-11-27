@@ -1,0 +1,45 @@
+{
+  "unit": {
+    "id": 7,
+    "name": "Develon DX225",
+    "line": "DEVELON",
+    "line_key": "DEVELON",
+    "manufacturer": "Develon",
+    "model": "DX225",
+    "serial_number": "SD200",
+    "site": null,
+    "installed_on": "3 Feb 2024",
+    "open_requests": 0
+  },
+  "current_amc": {
+    "label": "AMC-2026-014",
+    "start_date": "2026-11-11",
+    "end_date": "2027-11-11"
+  },
+  "ask_change": false,
+  "changing": true,
+  "packages": [
+    {
+      "id": 3,
+      "name": "Gold",
+      "description": "Full cover",
+      "inclusions": [
+        "Labour",
+        "Filters"
+      ],
+      "visits": "4 visits a year (quarterly)",
+      "duration": "1 year",
+      "price": "KES 120,000 a year"
+    },
+    {
+      "id": 4,
+      "name": "Silver",
+      "description": "",
+      "inclusions": [],
+      "visits": "2 visits a year (every 6 months)",
+      "duration": "1 year",
+      "price": "Price on quotation"
+    }
+  ],
+  "custom_allowed": true
+}

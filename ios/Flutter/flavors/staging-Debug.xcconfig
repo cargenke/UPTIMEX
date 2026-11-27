@@ -1,0 +1,5 @@
+// UptimeX staging flavor (Debug). Assign to the "Debug-staging" build configuration
+// in Xcode (see README > iOS flavors). Matches the Android flavor.
+#include "../Debug.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER=com.cargen.uptimex.staging
+APP_DISPLAY_NAME=UptimeX Stg

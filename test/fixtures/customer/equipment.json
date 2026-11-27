@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": 7,
+      "name": "Develon DX225",
+      "line": "DEVELON",
+      "line_key": "DEVELON",
+      "manufacturer": "Develon",
+      "model": "DX225",
+      "serial_number": "SD200",
+      "site": "Mlolongo quarry, Athi River",
+      "installed_on": "3 Feb 2024",
+      "open_requests": 1,
+      "amc": {
+        "label": "AMC-2026-014",
+        "until": "2027-11-11"
+      }
+    },
+    {
+      "id": 8,
+      "name": "TVS Apache",
+      "line": "TVS",
+      "line_key": "TVS",
+      "manufacturer": "Develon",
+      "model": "DX225",
+      "serial_number": "TV1",
+      "site": "Mlolongo quarry, Athi River",
+      "installed_on": "3 Feb 2024",
+      "open_requests": 0,
+      "amc": null
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 2,
+    "per_page": 25,
+    "total": 26
+  },
+  "fleet": [
+    {
+      "key": "DEVELON",
+      "name": "DEVELON",
+      "badge": "DV",
+      "hint": null,
+      "tone": "amber",
+      "image": null,
+      "count": 2
+    },
+    {
+      "key": "_unassigned",
+      "name": "Other equipment",
+      "badge": "OT",
+      "hint": null,
+      "tone": "slate",
+      "image": null,
+      "count": 1
+    }
+  ]
+}

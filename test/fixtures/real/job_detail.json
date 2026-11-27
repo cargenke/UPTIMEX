@@ -1,0 +1,109 @@
+{
+  "data": {
+    "id": 7,
+    "job_number": "FSJ-202611-0002",
+    "status": "in_progress",
+    "status_label": "In Progress",
+    "priority": "medium",
+    "type": "Service",
+    "customer": "<redacted:customer>",
+    "site": "Nairobi, Nairobi",
+    "equipment": "INGERSOLLRAND",
+    "serial_number": "<redacted:serial_number>",
+    "scheduled_date": "2026-11-03",
+    "scheduled_time": "18:20",
+    "problem": "<redacted:problem>",
+    "updated_at": "2026-11-03T16:18:42+03:00",
+    "problem_description": "<redacted:problem_description>",
+    "requested_date": "2026-11-03",
+    "expected_duration_minutes": null,
+    "dispatched_at": "2026-11-03T16:18:31+03:00",
+    "arrived_at": "2026-11-03T16:18:42+03:00",
+    "started_at": "2026-11-03T16:18:42+03:00",
+    "paused_at": null,
+    "pause_reason": null,
+    "completed_at": null,
+    "job_type": {
+      "id": 2,
+      "name": "<redacted:name>",
+      "requires_signature": true
+    },
+    "customer_details": {
+      "company": "",
+      "name": "<redacted:name>",
+      "phone": "<redacted:phone>",
+      "contact": ""
+    },
+    "site_details": {
+      "name": "<redacted:name>",
+      "address": "<redacted:address>",
+      "town": "Nairobi",
+      "latitude": null,
+      "longitude": null,
+      "notes": "",
+      "maps_url": null
+    },
+    "equipment_details": {
+      "id": 5,
+      "name": "<redacted:name>",
+      "serial_number": "<redacted:serial_number>",
+      "model": "IR",
+      "manufacturer": "IR",
+      "product_line": "Ingersoll Rand"
+    },
+    "report": {
+      "technician_notes": "",
+      "customer_comments": "",
+      "travel_minutes": null,
+      "work_minutes": null,
+      "break_minutes": null,
+      "fields": []
+    },
+    "parts": [],
+    "parts_total": 0,
+    "parts_product_line": "Ingersoll Rand",
+    "photos": [],
+    "signature": null,
+    "conversation": [],
+    "timeline": [
+      {
+        "status": "new",
+        "label": "New",
+        "at": "2026-11-03T16:16:41+03:00",
+        "by": "",
+        "note": "Raised by the customer in the customer portal (account #2)"
+      },
+      {
+        "status": "scheduled",
+        "label": "Scheduled",
+        "at": "2026-11-03T16:18:06+03:00",
+        "by": "<redacted:by>",
+        "note": "Assigned to technician #1"
+      },
+      {
+        "status": "dispatched",
+        "label": "Dispatched",
+        "at": "2026-11-03T16:18:31+03:00",
+        "by": "<redacted:by>",
+        "note": ""
+      },
+      {
+        "status": "in_progress",
+        "label": "In Progress",
+        "at": "2026-11-03T16:18:42+03:00",
+        "by": "<redacted:by>",
+        "note": ""
+      }
+    ],
+    "actions": {
+      "can_start": false,
+      "can_pause": true,
+      "can_resume": false,
+      "can_save_report": true,
+      "can_add_parts": true,
+      "can_add_photos": true,
+      "can_complete": true,
+      "signature_required": true
+    }
+  }
+}

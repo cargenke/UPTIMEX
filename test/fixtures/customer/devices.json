@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": 9,
+      "device_name": "UptimeX · Pixel 8",
+      "last_used_at": "2026-11-24T09:00:00+03:00",
+      "expires_at": "2027-01-23T09:00:00+03:00",
+      "this_device": true
+    },
+    {
+      "id": 5,
+      "device_name": "Chrome",
+      "last_used_at": null,
+      "expires_at": "2026-12-30T09:00:00+03:00",
+      "this_device": false
+    }
+  ]
+}

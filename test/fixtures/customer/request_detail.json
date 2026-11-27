@@ -1,0 +1,110 @@
+{
+  "id": 31,
+  "number": "FSJ-202611-0031",
+  "type": "Repair",
+  "is_parts": false,
+  "is_breakdown": true,
+  "unit": "Develon DX225 (SD200)",
+  "is_amc": false,
+  "status": "Visit booked",
+  "tone": "booked",
+  "billing": "paid",
+  "raised_on": "20 Nov 2026",
+  "raised_by": "You",
+  "by_staff": false,
+  "technician": "Peter Otieno",
+  "visit": "26 Nov 2026",
+  "unit_id": 7,
+  "site": "Mlolongo quarry, Athi River",
+  "description": "Hydraulic leak on the boom cylinder",
+  "preferred_date": "25 Nov 2026",
+  "visit_time": "09:30",
+  "arrived_at": null,
+  "completed_at": null,
+  "signed_at": null,
+  "customer_comments": null,
+  "is_stopped": false,
+  "milestones": [
+    {
+      "label": "Request received",
+      "done": true,
+      "at": "20 Nov 2026, 10:02",
+      "optional": false,
+      "skipped": false
+    },
+    {
+      "label": "Quotation shared",
+      "done": false,
+      "at": null,
+      "optional": true,
+      "skipped": true
+    },
+    {
+      "label": "Visit booked",
+      "done": true,
+      "at": "21 Nov 2026, 08:00",
+      "optional": false,
+      "skipped": false
+    },
+    {
+      "label": "Completed",
+      "done": false,
+      "at": null,
+      "optional": false,
+      "skipped": false
+    }
+  ],
+  "amc": null,
+  "billing_text": "Paid service",
+  "parts": null,
+  "thread": [
+    {
+      "mine": true,
+      "who": "You",
+      "body": "The machine leaks oil at the boom.",
+      "stage": "Request received",
+      "at": "20 Nov 2026, 10:02",
+      "files": []
+    },
+    {
+      "mine": false,
+      "who": "Mary, Car & General",
+      "body": "Quotation attached.",
+      "stage": "Quotation shared",
+      "at": "21 Nov 2026, 08:00",
+      "files": [
+        {
+          "id": 55,
+          "name": "Quote.pdf",
+          "size": "12 KB",
+          "ext": "PDF",
+          "viewable": true,
+          "url": "https://api.example.test/api/customer/v1/requests/31/files/55"
+        }
+      ]
+    }
+  ],
+  "can_write": true,
+  "quote_stage": null,
+  "awaiting_order": false,
+  "team": "service team",
+  "is_units": false,
+  "amc_package": null,
+  "actions": {
+    "can_reply": true,
+    "can_confirm_order": false,
+    "can_accept_proposal": false,
+    "feedback_due": false,
+    "feedback_given": false
+  },
+  "files_allowed": {
+    "extensions": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ],
+    "max_files": 5,
+    "max_kb": 10240
+  }
+}

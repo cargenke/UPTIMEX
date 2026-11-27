@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "prod",
+  "BASE_URL": "https://hive.cargen.org/api/technician/v1",
+  "CUSTOMER_BASE_URL": "https://hive.cargen.org/api/customer/v1",
+  "ENABLE_HTTP_LOGS": "false"
+}

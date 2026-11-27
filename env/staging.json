@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "staging",
+  "BASE_URL": "https://hive-test.cargen.org/api/technician/v1",
+  "CUSTOMER_BASE_URL": "https://hive-test.cargen.org/api/customer/v1",
+  "ENABLE_HTTP_LOGS": "true"
+}

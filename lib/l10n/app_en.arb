@@ -1,0 +1,1199 @@
+{
+  "@@locale": "en",
+  "appName": "UptimeX",
+  "storeTitle": "UptimeX by Car & General",
+  "tagline": "Keep every machine running.",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Use your Car & General technician account.",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signIn": "Sign in",
+  "rememberMe": "Remember me",
+  "signingIn": "Signing in",
+  "emailRequired": "Enter your email",
+  "emailInvalid": "Enter a valid email address",
+  "passwordRequired": "Enter your password",
+  "invalidCredentials": "Email or password is incorrect",
+  "loginFailedTitle": "Couldn't sign in",
+  "forgotPasswordHint": "Forgot your password? Contact your service coordinator.",
+  "sessionExpiredTitle": "Your session expired",
+  "sessionExpiredDetail": "Sign in to keep syncing. Unsent work stays on this phone.",
+  "signedOutTitle": "You're signed out",
+  "errorNoConnection": "No connection. Check your signal and try again.",
+  "errorTimeout": "The server took too long to answer. Try again.",
+  "errorBadCertificate": "Couldn't make a secure connection to the server.",
+  "errorUnauthorized": "Your session expired. Sign in again.",
+  "errorForbidden": "You don't have access to this.",
+  "errorNotFound": "This item no longer exists.",
+  "errorConflict": "This changed in the office. Refresh to see the latest.",
+  "errorServer": "The server had a problem. Try again in a moment.",
+  "errorValidation": "Check the highlighted fields.",
+  "errorUnknown": "Something went wrong. Try again.",
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorningNoName": "Good morning",
+  "greetingAfternoonNoName": "Good afternoon",
+  "greetingEveningNoName": "Good evening",
+  "profileStaleTitle": "Showing saved details",
+  "profileStaleDetail": "Your profile will refresh when you have signal.",
+  "retry": "Retry",
+  "profileTitle": "Profile",
+  "openProfile": "Open profile",
+  "appearance": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "account": "Account",
+  "signOut": "Sign out",
+  "signOutAll": "Sign out on all devices",
+  "signOutAllConfirmTitle": "Sign out on all devices?",
+  "signOutAllConfirmBody": "This signs you out on every phone and tablet, including this one.",
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmBody": "You'll need your email and password to sign back in.",
+  "cancel": "Cancel",
+  "about": "About",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "environment": "Environment: {name}",
+  "@environment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navToday": "Today",
+  "navJobs": "Jobs",
+  "statToDo": "To do",
+  "statInProgress": "In progress",
+  "statPaused": "Paused",
+  "completedThisMonth": "{count, plural, =0{No jobs completed this month} =1{1 job completed this month} other{{count} jobs completed this month}}",
+  "@completedThisMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayProgressLabel": "Today's workload",
+  "currentJob": "Current job",
+  "nextJob": "Next job",
+  "upNext": "Up next",
+  "noActiveJobsTitle": "No jobs assigned",
+  "noActiveJobsDetail": "New jobs from the office will appear here. Pull down to refresh.",
+  "openJob": "Open job",
+  "viewDetails": "View details",
+  "navigate": "Navigate",
+  "callCustomer": "Call customer",
+  "couldNotOpenMaps": "Couldn't open maps on this phone.",
+  "couldNotStartCall": "Couldn't start a call on this phone.",
+  "scheduleToday": "Today",
+  "scheduleTomorrow": "Tomorrow",
+  "scheduleOverdue": "Overdue · {date}",
+  "@scheduleOverdue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleUnscheduled": "Not scheduled",
+  "scheduleWithTime": "{day} · {time}",
+  "@scheduleWithTime": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusDispatched": "Dispatched",
+  "statusInProgress": "In progress",
+  "statusPaused": "Paused",
+  "statusCompleted": "Completed",
+  "statusInvoiced": "Invoiced",
+  "statusPaid": "Paid",
+  "statusCancelled": "Cancelled",
+  "statusUnknown": "Unknown",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "priorityUrgent": "Urgent",
+  "priorityLabel": "Priority: {priority}",
+  "@priorityLabel": {
+    "placeholders": {
+      "priority": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsTitle": "Jobs",
+  "tabActive": "Active",
+  "tabHistory": "History",
+  "noHistoryTitle": "No completed jobs yet",
+  "noHistoryDetail": "Jobs you finish will be listed here.",
+  "loadMoreFailed": "Couldn't load more jobs.",
+  "loadFailedTitle": "Couldn't load",
+  "jobTitle": "Job {number}",
+  "@jobTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "stepAssigned": "Assigned",
+  "stepWorking": "Working",
+  "stepDone": "Done",
+  "readOnlyCompleted": "This job is completed. It can't be changed.",
+  "readOnlyCancelled": "The office cancelled this job. It can't be changed.",
+  "pausedBannerTitle": "Paused: {reason}",
+  "@pausedBannerTitle": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pausedNoReason": "Paused",
+  "pausedSince": "Since {time}",
+  "@pausedSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionProblem": "Problem reported",
+  "sectionCustomerSite": "Customer and site",
+  "sectionSchedule": "Schedule",
+  "sectionEquipment": "Equipment",
+  "sectionNotes": "Notes",
+  "sectionParts": "Parts",
+  "sectionPhotos": "Photos",
+  "sectionTime": "Time",
+  "sectionActivity": "Activity",
+  "fieldCustomer": "Customer",
+  "fieldCompany": "Company",
+  "fieldContact": "Contact",
+  "fieldPhone": "Phone",
+  "fieldSite": "Site",
+  "fieldAddress": "Address",
+  "fieldTown": "Town",
+  "fieldSiteNotes": "Site notes",
+  "fieldScheduled": "Scheduled",
+  "fieldRequested": "Requested",
+  "fieldExpectedDuration": "Expected duration",
+  "fieldType": "Job type",
+  "fieldEquipment": "Equipment",
+  "fieldModel": "Model",
+  "fieldManufacturer": "Manufacturer",
+  "fieldSerial": "Serial number",
+  "fieldProductLine": "Product line",
+  "fieldTechnicianNotes": "Technician notes",
+  "fieldCustomerComments": "Customer comments",
+  "fieldDispatched": "Dispatched",
+  "fieldArrived": "Arrived",
+  "fieldStarted": "Started",
+  "fieldPaused": "Paused",
+  "fieldCompleted": "Completed",
+  "fieldTravel": "Travel",
+  "fieldWork": "Work",
+  "fieldBreak": "Break",
+  "partsNone": "No parts added yet.",
+  "partsCount": "{count, plural, =1{1 part} other{{count} parts}}",
+  "@partsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "partsTotal": "Total: {amount}",
+  "@partsTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "photosNone": "No photos yet.",
+  "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signatureRequiredNote": "A customer signature is needed to complete this job.",
+  "signatureCaptured": "Customer signature captured.",
+  "timeNone": "No time recorded yet.",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutesShort": "{hours} h {minutes} min",
+  "@hoursMinutesShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "byPerson": "by {name}",
+  "@byPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "startJob": "Start job",
+  "pauseJob": "Pause",
+  "resumeJob": "Resume job",
+  "completeJob": "Complete job",
+  "startingJob": "Starting…",
+  "pausingJob": "Pausing…",
+  "resumingJob": "Resuming…",
+  "jobStarted": "Job started. The work timer is running.",
+  "jobPaused": "Job paused. The work timer has stopped.",
+  "jobResumed": "Job resumed. The work timer is running.",
+  "workTime": "Work time",
+  "workTimeRunning": "Running",
+  "workTimeStopped": "Stopped",
+  "workTimeSemantics": "Work time: {duration}, {state}",
+  "@workTimeSemantics": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "timerStoppedAt": "Timer stopped at {duration}.",
+  "@timerStoppedAt": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseSheetTitle": "Why are you pausing?",
+  "pauseSheetDetail": "The office sees this reason. The work timer stops until you resume.",
+  "pauseReasonLabel": "Reason",
+  "pauseReasonRequired": "Enter a reason to pause.",
+  "reasonWaitingParts": "Waiting for parts",
+  "reasonWaitingCustomer": "Waiting for customer",
+  "reasonBreak": "Break",
+  "reasonEndOfDay": "End of working day",
+  "otherJobInProgressTitle": "Another job is in progress",
+  "otherJobInProgressDetail": "{number} is in progress. Pause or complete it first: you can work on one job at a time.",
+  "@otherJobInProgressDetail": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "openOtherJob": "Open {number}",
+  "@openOtherJob": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Close",
+  "otherDayTitle": "Scheduled for another day",
+  "otherDayDetail": "This job is scheduled for {date}. Start it anyway?",
+  "@otherDayDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "startAnyway": "Start anyway",
+  "addPart": "Add part",
+  "addPartTitle": "Add a part",
+  "partsSearchHint": "Part name or code",
+  "partsSearchPrompt": "Type at least 2 letters of a part name or code.",
+  "partsNoResults": "No parts match “{query}”.",
+  "@partsNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "partsProductLine": "{productLine} parts",
+  "@partsProductLine": {
+    "placeholders": {
+      "productLine": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOnRequest": "Price on request",
+  "inStock": "{count} in stock",
+  "@inStock": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "outOfStock": "Out of stock",
+  "quantityLabel": "Quantity",
+  "quantityValue": "Qty {quantity}",
+  "@quantityValue": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "stockWarning": "Only {count} in stock. The office will check the quantity.",
+  "@stockWarning": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "addToJob": "Add to job",
+  "addingPart": "Adding…",
+  "partAdded": "Part added.",
+  "removePart": "Remove {name}",
+  "@removePart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removePartConfirmTitle": "Remove this part?",
+  "removePartConfirmBody": "{name} will be taken off this job.",
+  "@removePartConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeAction": "Remove",
+  "partRemoved": "Part removed.",
+  "unnamedPart": "Part",
+  "addPhotos": "Add photos",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoCaptionLabel": "Caption (optional)",
+  "photoCaptionHint": "e.g. Worn belt before replacement",
+  "uploadPhotos": "{count, plural, =1{Upload 1 photo} other{Upload {count} photos}}",
+  "@uploadPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosUploaded": "Photos uploaded.",
+  "cameraDenied": "Camera access is off. Turn it on in your phone's settings.",
+  "galleryDenied": "Photo access is off. Turn it on in your phone's settings.",
+  "photoLoadFailed": "Couldn't load this photo.",
+  "photoOf": "Photo {index} of {count}",
+  "@photoOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removeFromSelection": "Remove from selection",
+  "openPhoto": "Open photo {index}",
+  "@openPhoto": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionSignature": "Customer signature",
+  "captureSignature": "Capture signature",
+  "signAgain": "Sign again",
+  "signatureInstruction": "Ask the customer to sign inside the box.",
+  "signatureAreaSemantics": "Signature area. Draw with a finger.",
+  "undoAction": "Undo",
+  "clearAction": "Clear",
+  "saveSignature": "Save signature",
+  "signatureTooShort": "Draw a full signature to save.",
+  "signatureSavedLocal": "Saved on this phone. It's sent when you complete the job.",
+  "signatureSaved": "Signature saved.",
+  "deleteSignature": "Delete signature",
+  "deleteSignatureConfirmTitle": "Delete the customer's signature?",
+  "deleteSignatureConfirmBody": "The customer will need to sign again before you can complete the job.",
+  "discardSignatureTitle": "Discard this signature?",
+  "discardSignatureBody": "The customer's signature hasn't been saved yet.",
+  "keepSigning": "Keep signing",
+  "signatureLoadFailed": "Couldn't load the signature.",
+  "signedBy": "Signed by {name}",
+  "@signedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "completeTitle": "Complete job",
+  "stepCounter": "Step {current} of {total} · {name}",
+  "@stepCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepChecklist": "Checklist",
+  "stepParts": "Parts",
+  "stepPhotos": "Photos",
+  "stepNotes": "Notes and time",
+  "stepSignature": "Signature",
+  "stepReview": "Review",
+  "nextAction": "Next",
+  "backAction": "Back",
+  "submitCompletion": "Submit and complete",
+  "submittingCompletion": "Submitting…",
+  "draftSaving": "Saving draft…",
+  "draftSaved": "Draft saved",
+  "draftNotSaved": "Not saved yet. It's kept on this phone.",
+  "partsStepHint": "Parts are added to the job straight away.",
+  "photosStepHint": "Photos upload to the job straight away.",
+  "technicianNotesLabel": "Work done",
+  "technicianNotesHint": "What you found and what you did",
+  "customerCommentsLabel": "Customer comments (optional)",
+  "travelMinutesLabel": "Travel",
+  "workMinutesLabel": "Work",
+  "breakMinutesLabel": "Breaks",
+  "minutesSuffix": "min",
+  "timeHeading": "Time spent (minutes)",
+  "timePrefilledNote": "Work and break time come from the job timer. Change them if needed.",
+  "minutesInvalid": "Enter whole minutes, from 0 up to a week.",
+  "notesRequired": "Describe the work done.",
+  "workRequired": "Enter the work time.",
+  "answerRequired": "Answer this question.",
+  "requiredSuffix": "(required)",
+  "fieldUnsupported": "This question can't be answered in the app yet.",
+  "choosePlaceholder": "Choose…",
+  "pickDate": "Pick a date",
+  "signatureOptionalNote": "This job doesn't need a signature, but you can add one.",
+  "reviewIssuesTitle": "Fix before submitting",
+  "reviewReady": "Everything needed is filled in.",
+  "fixAction": "Fix",
+  "issueRequiredAnswer": "Answer “{question}”",
+  "@issueRequiredAnswer": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "issueNotesMissing": "Add notes on the work done",
+  "issueWorkMissing": "Enter the work time",
+  "issueMinutesInvalid": "Check the time values",
+  "issueSignatureMissing": "Get the customer's signature",
+  "reviewAnswers": "{answered} of {total} questions answered",
+  "@reviewAnswers": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewTime": "Travel {travel} · Work {work} · Breaks {breaks}",
+  "@reviewTime": {
+    "placeholders": {
+      "travel": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      },
+      "breaks": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoTime": "—",
+  "reviewSignatureReady": "Signature captured",
+  "reviewSignatureNone": "No signature",
+  "largeTotalTitle": "Check the time",
+  "largeTotalBody": "That's {duration} in total. Submit anyway?",
+  "@largeTotalBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "submitAnyway": "Submit anyway",
+  "jobCompleted": "Job completed.",
+  "reportKeptOnPhone": "Your report is kept on this phone.",
+  "completeNotAllowed": "This job can't be completed right now. Resume it first if it's paused.",
+  "savedOnPhone": "Saved on this phone. It syncs when you have signal.",
+  "completedOffline": "Saved on this phone. The job completes when you have signal.",
+  "photosQueued": "Saved on this phone. The photos upload when you have signal.",
+  "photosWaiting": "{count, plural, =1{1 photo on this phone} other{{count} photos on this phone}}",
+  "@photosWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoStateWaiting": "Waiting to upload",
+  "photoStateUploading": "Uploading",
+  "photoStateFailed": "Couldn't upload",
+  "photoStateMissing": "File missing",
+  "reviewAction": "Review",
+  "bannerOfflineTitle": "You're offline",
+  "bannerOfflineDetail": "Changes are saved on this phone and will sync later.",
+  "bannerSyncingTitle": "{count, plural, =1{Syncing 1 change…} other{Syncing {count} changes…}}",
+  "@bannerSyncingTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerPendingUploadsTitle": "{count, plural, =1{1 photo waiting to upload} other{{count} photos waiting to upload}}",
+  "@bannerPendingUploadsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerPendingUploadsDetail": "They'll send when you have signal.",
+  "bannerFailedTitle": "{count, plural, =1{1 change couldn't sync} other{{count} changes couldn't sync}}",
+  "@bannerFailedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerFailedDetail": "{what}. Your work is still saved here.",
+  "@bannerFailedDetail": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerConflictTitle": "The office changed job {job}",
+  "@bannerConflictTitle": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerConflictDetail": "{count, plural, =1{You have 1 unsent change for it.} other{You have {count} unsent changes for it.}}",
+  "@bannerConflictDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keepMyWork": "Keep my work",
+  "useOfficeVersion": "Use office version",
+  "bannerSyncedTitle": "All changes synced",
+  "conflictKeptMine": "Your work is kept on this phone under Sync > Recovered work.",
+  "conflictUsedOffice": "Showing the office version. A copy of your work is under Sync > Recovered work.",
+  "syncTitle": "Sync",
+  "syncNow": "Sync now",
+  "syncChanges": "Changes",
+  "syncPhotos": "Photos",
+  "syncRecovered": "Recovered work",
+  "syncRecoveredHint": "Kept after a conflict so no work is lost. Copy what you need, then delete it.",
+  "syncNothing": "Everything is synced.",
+  "syncWaitingCount": "{count, plural, =0{Nothing waiting} =1{1 item waiting} other{{count} items waiting}}",
+  "@syncWaitingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mutStart": "Start job",
+  "mutPause": "Pause: {reason}",
+  "@mutPause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "mutResume": "Resume job",
+  "mutSaveReport": "Save report",
+  "mutAddPart": "Add part {name} × {quantity}",
+  "@mutAddPart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "mutRemovePart": "Remove part {name}",
+  "@mutRemovePart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mutComplete": "Complete job",
+  "mutPhoto": "Photo",
+  "jobRef": "Job {job}",
+  "@jobRef": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "stateWaiting": "Waiting to send",
+  "stateSending": "Sending…",
+  "stateFailed": "Couldn't sync",
+  "stateConflict": "Changed in the office",
+  "stateHeld": "Waiting for an earlier change",
+  "stateRetryAt": "Trying again at {time}",
+  "@stateRetryAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attemptsCount": "{count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@attemptsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWithStatus": "The server said no ({status}).",
+  "@errorWithStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "retryAction": "Retry",
+  "discardAction": "Discard",
+  "discardConfirmTitle": "Discard this?",
+  "discardConfirmBody": "It won't be sent to the office. This can't be undone.",
+  "deleteAction": "Delete",
+  "recoveredSummary": "{changes, plural, =1{1 change} other{{changes} changes}}, {photos, plural, =1{1 photo} other{{photos} photos}}",
+  "@recoveredSummary": {
+    "placeholders": {
+      "changes": {
+        "type": "int"
+      },
+      "photos": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveredNotes": "Notes: {notes}",
+  "@recoveredNotes": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPausedSync": "Syncing is paused until you sign in again.",
+  "signOutUnsentTitle": "Unsent work on this phone",
+  "signOutUnsentBody": "{count, plural, =1{1 change or photo hasn't synced. Signing out deletes it.} other{{count} changes or photos haven't synced. Signing out deletes them.}}",
+  "@signOutUnsentBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutAnyway": "Sign out anyway",
+  "selectJobHint": "Choose a job to see its details.",
+  "closePane": "Close job",
+  "openSettings": "Open settings",
+  "photoStampTitle": "Stamp photos",
+  "photoStampDetail": "Add the job number, date and time to new photos.",
+  "stepWork": "Work done",
+  "workStepHint": "The office needs the sub job and where you did the work.",
+  "subJobLabel": "Sub job",
+  "subJobHint": "Choose the work you did",
+  "subJobNoOptions": "This job type has no sub jobs.",
+  "workLocationLabel": "Where the work was done",
+  "workLocationHint": "e.g. Mlolongo quarry, gate 2",
+  "workLocationSuggested": "Filled in from the job site. Change it if you worked somewhere else.",
+  "issueSubJobMissing": "Choose the sub job",
+  "issueWorkLocationMissing": "Enter where the work was done",
+  "issueWorkLocationTooLong": "Shorten the location to 255 characters or fewer",
+  "technicianRecommendationLabel": "Recommendation (optional)",
+  "technicianRecommendationHint": "What should happen next, e.g. replace the seals within 2 weeks",
+  "reviewRecommendation": "Recommendation",
+  "billingAmcTitle": "Covered by AMC",
+  "billingPaidTitle": "Paid job",
+  "billingCoverageAction": "What’s covered",
+  "billingCoverageTitle": "AMC coverage",
+  "billingCoverageEmpty": "The contract lists no coverage details. Check with the office.",
+  "billingContractUntil": "Contract {number}, until {date}",
+  "@billingContractUntil": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missingToCompleteTitle": "Still needed to complete",
+  "roleSwitchLabel": "Sign in as",
+  "roleTechnician": "Technician",
+  "roleCustomer": "Customer",
+  "loginSubtitleCustomer": "Use your Car & General customer portal account.",
+  "loginIdentifierLabel": "Email or customer code",
+  "loginIdentifierRequired": "Enter your email or customer code",
+  "invalidCredentialsCustomer": "Email, customer code or password is incorrect",
+  "customerHomeGreeting": "Welcome, {name}",
+  "@customerHomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerHomeGreetingNoName": "Welcome",
+  "customerHomeComingSoon": "Your equipment and service requests will appear here in the next update.",
+  "customerSignedInAs": "Signed in as {account}",
+  "@customerSignedInAs": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "customerSignOutConfirmBody": "You’ll need your email or customer code and password to sign back in.",
+  "forgotPasswordAction": "Forgot password?",
+  "forgotPasswordTitle": "Reset your password",
+  "forgotPasswordBody": "Enter the email on your customer portal account. We'll email you a link to set a new password.",
+  "forgotPasswordSend": "Send link",
+  "forgotPasswordSending": "Sending…",
+  "forgotPasswordSent": "If that email has a portal account, a reset link is on its way.",
+  "navHome": "Home",
+  "navEquipment": "Equipment",
+  "navRequests": "Requests",
+  "navOrderParts": "Order parts",
+  "navProfile": "Profile",
+  "customerOfflineTitle": "You're offline",
+  "customerOfflineDetail": "Showing what was last loaded. Connect to send requests and messages.",
+  "offlineSendDisabled": "You're offline. Connect to send this.",
+  "homeHello": "Hello, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHelloNoName": "Hello",
+  "homeUnits": "Units",
+  "homeOpenRequests": "Open requests",
+  "homeOpenBreakdowns": "Breakdowns",
+  "homeCompleted90": "Done in 90 days",
+  "homeFleetTitle": "Your fleet",
+  "homeSeeAll": "See all",
+  "homeNoOpenRequests": "No open requests. Raise one from a unit on the Equipment tab.",
+  "homeFeedbackTitle": "Rate your last service",
+  "fleetUnits": "{count, plural, =1{1 unit} other{{count} units}}",
+  "@fleetUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "equipmentSearchHint": "Search by name, serial or model",
+  "equipmentAllLines": "All",
+  "equipmentEmpty": "No equipment found",
+  "equipmentEmptyDetail": "Try another search or product line.",
+  "equipmentNone": "No equipment on your account yet",
+  "amcUntil": "AMC until {date}",
+  "@amcUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "amcCovered": "On AMC",
+  "fieldInstalled": "Installed",
+  "unitRequestsTitle": "Ask for help with this unit",
+  "unitHistoryTitle": "Past requests",
+  "unitHistoryEmpty": "No requests for this unit yet.",
+  "unitOpenRequests": "{count, plural, =1{1 open request} other{{count} open requests}}",
+  "@unitOpenRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestTypeLater": "Coming to the app soon. Use the web portal or call your branch for now.",
+  "raiseTitle": "{type} request",
+  "@raiseTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "raiseDescriptionLabel": "What do you need?",
+  "raiseDescriptionHint": "Describe the problem or the work you need",
+  "raiseDescriptionRequired": "Describe what you need",
+  "raiseDescriptionShort": "Write at least 10 characters",
+  "raisePreferredDate": "Preferred date (optional)",
+  "raisePickDate": "Choose a date",
+  "raiseClearDate": "Clear date",
+  "raiseContactName": "On-site contact (optional)",
+  "raiseContactPhone": "Contact phone (optional)",
+  "raisePhoneInvalid": "Use 7 to 30 digits, spaces or + ( ) -",
+  "raiseMachineDown": "The machine is down",
+  "raiseMachineDownHint": "Marks the request urgent",
+  "raiseBillingTitle": "This unit is on an AMC. How should this be billed?",
+  "raiseBillingAmc": "Use my AMC",
+  "raiseBillingPaid": "Paid service",
+  "raiseBillingRequired": "Choose AMC or paid service",
+  "raiseSubmit": "Send request",
+  "raiseSending": "Sending…",
+  "orderLineLabel": "Product line",
+  "orderSearchHint": "Search parts by code or name",
+  "orderSearchMin": "Type at least 2 characters to search",
+  "orderNoHits": "No parts match that search",
+  "orderAdd": "Add",
+  "orderAdded": "Added",
+  "orderPickedTitle": "Parts to order",
+  "orderNoneYet": "No parts added yet. Search above, or describe what you need below.",
+  "orderMaxParts": "You can order up to {max} parts at a time",
+  "@orderMaxParts": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "orderNoteLabel": "Notes",
+  "orderNoteHint": "Anything else we should know, or the parts in words",
+  "orderNeedsSomething": "Add parts, or describe what you need (at least 10 characters)",
+  "orderNoLines": "No product lines are set up for ordering. Call your Car & General branch.",
+  "orderUnavailable": "Parts can't be ordered in the app for your account. Call your Car & General branch.",
+  "requestsOpenTab": "Open",
+  "requestsClosedTab": "Closed",
+  "requestsEmptyOpen": "No open requests",
+  "requestsEmptyClosed": "No closed requests",
+  "requestRaisedOn": "Raised {date}",
+  "@requestRaisedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestVisitOn": "Visit {date}",
+  "@requestVisitOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUrgent": "Urgent",
+  "requestProgressTitle": "Progress",
+  "requestStepSkipped": "Not needed",
+  "requestDetailsTitle": "Details",
+  "requestYourRequest": "Your request",
+  "requestPreferredDate": "Preferred date",
+  "requestVisitTime": "Visit time",
+  "requestBilling": "Billing",
+  "requestTechnician": "Technician",
+  "requestTeam": "With",
+  "requestConversationTitle": "Conversation",
+  "requestNoMessages": "No messages yet. Write below and our team will reply here.",
+  "requestReplyHint": "Write a message",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "requestSend": "Send",
+  "requestSending": "Sending…",
+  "requestAttachPhoto": "Attach a photo",
+  "requestReplyClosed": "This request is closed. Raise a new request if you need more help.",
+  "requestMessageShort": "Write at least 2 characters, or attach a file",
+  "requestTooManyFiles": "Attach {max} files at most",
+  "@requestTooManyFiles": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "requestFileTooBig": "Each file must be {mb} MB or smaller",
+  "@requestFileTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "requestMessageSent": "Message sent.",
+  "requestQuoteWaiting": "A quotation is waiting for you",
+  "requestProposalWaiting": "An AMC proposal is waiting for you",
+  "requestFeedbackWaiting": "How did we do? Your feedback helps",
+  "fileOpenFailed": "This file can't be opened on this phone.",
+  "fileDownloading": "Opening {name}…",
+  "@fileDownloading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customerAccountTitle": "Account",
+  "fieldEmail": "Email",
+  "fieldCustomerCode": "Customer code",
+  "fieldName": "Name",
+  "customerSignOutAllBody": "This signs you out on every phone and tablet, including this one.",
+  "attachAction": "Attach a photo or file",
+  "attachDocument": "Choose a file",
+  "attachmentTypeRefused": "That file type can’t be attached. Use {types}.",
+  "@attachmentTypeRefused": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "navOrderUnits": "Order units",
+  "unitsSameAsThis": "Another one like this unit",
+  "unitsSearchHint": "Search models by name or code",
+  "unitsMax": "You can ask for up to {max} units at a time",
+  "@unitsMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsPickedTitle": "Units you want",
+  "unitsNoneYet": "Search above for a model, or describe what you need below.",
+  "unitsReplacesDefault": "Adding a model from the search replaces \"another one like this unit\".",
+  "unitsNeedsSomething": "Add a unit, or describe what you need (at least 10 characters)",
+  "amcTitle": "Annual Maintenance Contract",
+  "amcHasCurrent": "This unit already has an active AMC ({label}, until {date}).",
+  "@amcHasCurrent": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "amcHasCurrentNoDate": "This unit already has an active AMC ({label}).",
+  "@amcHasCurrentNoDate": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "amcChangeQuestion": "Do you want to change your current AMC? The new contract replaces it once it's signed.",
+  "amcChangeYes": "Change my AMC",
+  "amcChangeNo": "Keep it",
+  "amcChanging": "Choosing a new AMC to replace the current one.",
+  "amcPackagesTitle": "Choose a package",
+  "amcCustom": "Custom AMC",
+  "amcCustomDetail": "Tell us how you use the unit and what you need covered.",
+  "amcCustomHint": "e.g. We run two shifts a day; please propose a contract",
+  "amcChooseOne": "Choose a package or Custom AMC",
+  "amcNoPackages": "No packages are listed for this unit. Ask for a custom AMC.",
+  "amcSubmit": "Send AMC request",
+  "amcSalesperson": "Salesperson",
+  "amcPackageLabel": "Package",
+  "amcContractTitle": "Your contract",
+  "amcContractPeriod": "{from} to {to}",
+  "@amcContractPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "noteLabel": "Note (optional)",
+  "quoteConfirmTitle": "Confirm the quotation",
+  "quoteConfirmBody": "Confirm to go ahead with the work. Add your LPO or a note if you have one.",
+  "quoteConfirmAction": "Confirm order",
+  "proposalAcceptTitle": "Accept the AMC proposal",
+  "proposalAcceptBody": "Upload the signed proposal. If you need changes first, reply in the conversation instead.",
+  "proposalAcceptAction": "Send signed proposal",
+  "proposalNeedsFile": "Attach the signed proposal",
+  "feedbackTitle": "Rate this service",
+  "feedbackAction": "Give feedback",
+  "feedbackRatingLabel": "How did we do?",
+  "rating1": "Very poor",
+  "rating2": "Poor",
+  "rating3": "Neutral",
+  "rating4": "Good",
+  "rating5": "Very good",
+  "feedbackRatingRequired": "Choose a rating",
+  "feedbackPhone": "Phone number",
+  "feedbackBranch": "Branch",
+  "feedbackClassification": "What is it about?",
+  "feedbackChoose": "Choose one",
+  "feedbackCompliment": "I have a compliment",
+  "feedbackComplimentHint": "What went well?",
+  "feedbackComplaint": "I have a complaint",
+  "feedbackComplaintHint": "What went wrong?",
+  "feedbackSubmit": "Send feedback",
+  "feedbackGiven": "Thank you, we have your feedback on this request.",
+  "feedbackOptionsFailed": "The feedback form couldn't load.",
+  "requestStoppedNotice": "This request was closed without the work going ahead. If you still need help, raise a new request or call your branch.",
+  "requestPartsCancelled": "This request was cancelled. If you still need parts, raise a new request or call your branch.",
+  "requestUnitsCancelled": "This request was cancelled. If you still need the units, raise a new request or call your branch.",
+  "requestPartsBackOrder": "These parts are on back order. We'll update you here as soon as they arrive.",
+  "requestUnitsBackOrder": "These units are on back order. We'll update you here as soon as they arrive.",
+  "requestAmcStopped": "This request was closed ({reason}). If you'd still like an Annual Maintenance Contract, raise a new request from the unit's page or call your branch.",
+  "@requestAmcStopped": {"placeholders": {"reason": {"type": "String"}}},
+  "requestAmcAccepted": "Thank you, we have your signed proposal. Your salesperson is finalising the contract and will confirm here when it's active.",
+  "requestContractHint": "When this machine needs parts, a service, a repair or breakdown help, raise the request as usual and choose \"Use my AMC\".",
+  "requestRaised": "Raised",
+  "requestRaisedByOn": "{date} by {who}",
+  "@requestRaisedByOn": {"placeholders": {"date": {"type": "String"}, "who": {"type": "String"}}},
+  "requestArrived": "Arrived on site",
+  "requestCompleted": "Completed",
+  "requestSupplied": "Supplied",
+  "requestNotAssigned": "Not assigned yet",
+  "requestYourComments": "Your comments at sign-off",
+  "requestUnitHistory": "See this unit's full history",
+  "unitMaintenance": "Maintenance",
+  "unitUnderAmc": "Under AMC: {label}",
+  "@unitUnderAmc": {"placeholders": {"label": {"type": "String"}}},
+  "unitUnderAmcUntil": "Under AMC: {label}, until {date}",
+  "@unitUnderAmcUntil": {"placeholders": {"label": {"type": "String"}, "date": {"type": "String"}}},
+  "unitNoAmc": "No active AMC",
+  "unitAmcRenewHint": "This unit is under an AMC until {date}. Ask about renewal or an upgrade.",
+  "@unitAmcRenewHint": {"placeholders": {"date": {"type": "String"}}},
+  "feedbackUnavailable":"Feedback can't be sent just now",
+  "feedbackUnavailableDetail": "The feedback form isn't set up on our side yet. Please try again later, or tell your Car & General contact.",
+  "feedbackTryAgain": "Try again",
+  "changePasswordTitle": "Change password",
+  "currentPasswordLabel": "Current password",
+  "newPasswordLabel": "New password",
+  "confirmPasswordLabel": "Confirm new password",
+  "pwRuleLength": "At least 10 characters",
+  "pwRuleUpper": "An upper-case letter",
+  "pwRuleLower": "A lower-case letter",
+  "pwRuleNumber": "A number",
+  "pwRuleDifferent": "Different from your current password",
+  "pwMismatch": "The passwords don't match",
+  "pwRulesNotMet": "The new password needs everything in the list",
+  "pwChanged": "Password changed. Other devices have been signed out.",
+  "devicesTitle": "Signed-in devices",
+  "deviceThis": "This device",
+  "deviceLastUsed": "Last used {date}",
+  "@deviceLastUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceNotUsed": "Not used yet",
+  "deviceUntil": "Signed in until {date}",
+  "@deviceUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesSignOutHint": "To sign out the other devices, use \"Sign out on all devices\" and then sign in again here.",
+  "devicesEmpty": "No devices listed.",
+  "amcPeriodLabel": "Period"
+}

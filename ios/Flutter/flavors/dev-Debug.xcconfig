@@ -1,0 +1,5 @@
+// UptimeX dev flavor (Debug). Assign to the "Debug-dev" build configuration
+// in Xcode (see README > iOS flavors). Matches the Android flavor.
+#include "../Debug.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER=com.cargen.uptimex.dev
+APP_DISPLAY_NAME=UptimeX Dev

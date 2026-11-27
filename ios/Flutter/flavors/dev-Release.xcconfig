@@ -1,0 +1,5 @@
+// UptimeX dev flavor (Release). Assign to the "Release-dev" build configuration
+// in Xcode (see README > iOS flavors). Matches the Android flavor.
+#include "../Release.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER=com.cargen.uptimex.dev
+APP_DISPLAY_NAME=UptimeX Dev

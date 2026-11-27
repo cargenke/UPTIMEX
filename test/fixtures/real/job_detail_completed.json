@@ -1,0 +1,163 @@
+{
+  "data": {
+    "id": 8,
+    "job_number": "FSJ-202611-0003",
+    "status": "completed",
+    "status_label": "Completed",
+    "priority": "urgent",
+    "type": "Breakdown",
+    "customer": "<redacted:customer>",
+    "site": "Nairobi, Nairobi",
+    "equipment": "Wheel loader",
+    "serial_number": "<redacted:serial_number>",
+    "scheduled_date": "2026-11-06",
+    "scheduled_time": null,
+    "problem": "<redacted:problem>",
+    "updated_at": "2026-11-06T15:08:54+03:00",
+    "problem_description": "<redacted:problem_description>",
+    "requested_date": "2026-11-06",
+    "expected_duration_minutes": null,
+    "dispatched_at": "2026-11-06T15:04:29+03:00",
+    "arrived_at": "2026-11-06T15:04:55+03:00",
+    "started_at": "2026-11-06T15:04:55+03:00",
+    "paused_at": null,
+    "pause_reason": null,
+    "completed_at": "2026-11-06T15:08:54+03:00",
+    "job_type": {
+      "id": 4,
+      "name": "<redacted:name>",
+      "requires_signature": true
+    },
+    "customer_details": {
+      "company": "",
+      "name": "<redacted:name>",
+      "phone": "",
+      "contact": ""
+    },
+    "site_details": {
+      "name": "<redacted:name>",
+      "address": "<redacted:address>",
+      "town": "Nairobi",
+      "latitude": null,
+      "longitude": null,
+      "notes": "",
+      "maps_url": null
+    },
+    "equipment_details": {
+      "id": 6,
+      "name": "<redacted:name>",
+      "serial_number": "<redacted:serial_number>",
+      "model": "sd200",
+      "manufacturer": "Develon",
+      "product_line": "DEVELON"
+    },
+    "report": {
+      "technician_notes": "<redacted:technician_notes>",
+      "customer_comments": "<redacted:customer_comments>",
+      "travel_minutes": null,
+      "work_minutes": null,
+      "break_minutes": null,
+      "fields": []
+    },
+    "parts": [
+      {
+        "id": 1,
+        "name": "<redacted:name>",
+        "code": "DS400403-00035",
+        "quantity": 1,
+        "unit_cost": 0,
+        "total": 0,
+        "added_at": "2026-11-06T15:06:44+03:00"
+      }
+    ],
+    "parts_total": 0,
+    "parts_product_line": "DEVELON",
+    "photos": [
+      {
+        "id": 1,
+        "caption": "",
+        "by": "<redacted:by>",
+        "added_at": "2026-11-06T15:07:41+03:00",
+        "url": "https://hive-test.cargen.org/api/technician/v1/jobs/8/photos/1"
+      }
+    ],
+    "signature": {
+      "signed_at": "2026-11-06T15:08:54+03:00",
+      "url": "https://hive-test.cargen.org/api/technician/v1/jobs/8/signature"
+    },
+    "conversation": [
+      {
+        "id": 5,
+        "at": "2026-11-06T15:01:57+03:00",
+        "from": "<redacted:from>",
+        "side": "staff",
+        "step": "Quotation shared",
+        "body": "",
+        "files": [
+          {
+            "id": 1,
+            "name": "<redacted:name>",
+            "size": "117 KB",
+            "url": "https://hive-test.cargen.org/api/technician/v1/jobs/8/files/1"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "at": "2026-11-06T15:02:39+03:00",
+        "from": "<redacted:from>",
+        "side": "customer",
+        "step": "Order confirmed",
+        "body": "",
+        "files": []
+      }
+    ],
+    "timeline": [
+      {
+        "status": "new",
+        "label": "New",
+        "at": "2026-11-06T15:00:50+03:00",
+        "by": "",
+        "note": "Raised by the customer in the customer portal (account #54)"
+      },
+      {
+        "status": "scheduled",
+        "label": "Scheduled",
+        "at": "2026-11-06T15:04:07+03:00",
+        "by": "<redacted:by>",
+        "note": "Assigned to technician #1"
+      },
+      {
+        "status": "dispatched",
+        "label": "Dispatched",
+        "at": "2026-11-06T15:04:29+03:00",
+        "by": "<redacted:by>",
+        "note": ""
+      },
+      {
+        "status": "in_progress",
+        "label": "In Progress",
+        "at": "2026-11-06T15:04:55+03:00",
+        "by": "<redacted:by>",
+        "note": ""
+      },
+      {
+        "status": "completed",
+        "label": "Completed",
+        "at": "2026-11-06T15:08:54+03:00",
+        "by": "<redacted:by>",
+        "note": ""
+      }
+    ],
+    "actions": {
+      "can_start": false,
+      "can_pause": false,
+      "can_resume": false,
+      "can_save_report": false,
+      "can_add_parts": false,
+      "can_add_photos": false,
+      "can_complete": false,
+      "signature_required": true
+    }
+  }
+}

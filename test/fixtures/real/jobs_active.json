@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "id": 7,
+      "job_number": "FSJ-202611-0002",
+      "status": "in_progress",
+      "status_label": "In Progress",
+      "priority": "medium",
+      "type": "Service",
+      "customer": "<redacted:customer>",
+      "site": "Nairobi, Nairobi",
+      "equipment": "INGERSOLLRAND",
+      "serial_number": "<redacted:serial_number>",
+      "scheduled_date": "2026-11-03",
+      "scheduled_time": "18:20",
+      "problem": "<redacted:problem>",
+      "updated_at": "2026-11-03T16:18:42+03:00"
+    },
+    {
+      "id": 9,
+      "job_number": "FSJ-202611-0004",
+      "status": "in_progress",
+      "status_label": "In Progress",
+      "priority": "high",
+      "type": "Repair",
+      "customer": "<redacted:customer>",
+      "site": "Nairobi, Nairobi",
+      "equipment": "Develon",
+      "serial_number": "<redacted:serial_number>",
+      "scheduled_date": "2026-11-09",
+      "scheduled_time": null,
+      "problem": "<redacted:problem>",
+      "updated_at": "2026-11-09T08:37:21+03:00"
+    },
+    {
+      "id": 12,
+      "job_number": "FSJ-202611-0007",
+      "status": "paused",
+      "status_label": "Paused",
+      "priority": "urgent",
+      "type": "Breakdown",
+      "customer": "<redacted:customer>",
+      "site": "Nairobi, Nairobi",
+      "equipment": "Develon",
+      "serial_number": "<redacted:serial_number>",
+      "scheduled_date": "2026-11-10",
+      "scheduled_time": "19:06",
+      "problem": "<redacted:problem>",
+      "updated_at": "2026-11-10T15:02:05+03:00"
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 20,
+    "total": 3
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "user_id": 270,
+    "technician_id": 1,
+    "name": "<redacted:name>",
+    "email": "<redacted:email>",
+    "phone": "",
+    "employee_code": "123",
+    "service_area": "",
+    "working_hours": {
+      "start": "08:00",
+      "end": "17:30"
+    }
+  }
+}

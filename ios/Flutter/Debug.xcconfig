@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+// Shown under the app icon. Flavor configs (ios/Flutter/flavors/) override it.
+APP_DISPLAY_NAME=UptimeX

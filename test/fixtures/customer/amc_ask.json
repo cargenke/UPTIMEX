@@ -1,0 +1,23 @@
+{
+  "unit": {
+    "id": 7,
+    "name": "Develon DX225",
+    "line": "DEVELON",
+    "line_key": "DEVELON",
+    "manufacturer": "Develon",
+    "model": "DX225",
+    "serial_number": "SD200",
+    "site": null,
+    "installed_on": "3 Feb 2024",
+    "open_requests": 0
+  },
+  "current_amc": {
+    "label": "AMC-2026-014",
+    "start_date": "2026-11-11",
+    "end_date": "2027-11-11"
+  },
+  "ask_change": true,
+  "changing": false,
+  "packages": [],
+  "custom_allowed": true
+}

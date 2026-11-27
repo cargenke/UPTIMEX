@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "units": 3,
+    "open_requests": 1,
+    "open_breakdowns": 1,
+    "completed_90_days": 4
+  },
+  "fleet": [
+    {
+      "key": "DEVELON",
+      "name": "DEVELON",
+      "badge": "DV",
+      "hint": null,
+      "tone": "amber",
+      "image": null,
+      "count": 2
+    },
+    {
+      "key": "_unassigned",
+      "name": "Other equipment",
+      "badge": "OT",
+      "hint": null,
+      "tone": "slate",
+      "image": null,
+      "count": 1
+    }
+  ],
+  "open_requests": [
+    {
+      "id": 31,
+      "number": "FSJ-202611-0031",
+      "type": "Repair",
+      "is_parts": false,
+      "is_breakdown": true,
+      "unit": "Develon DX225 (SD200)",
+      "is_amc": false,
+      "status": "Visit booked",
+      "tone": "booked",
+      "billing": "paid",
+      "raised_on": "20 Nov 2026",
+      "raised_by": "You",
+      "by_staff": false,
+      "technician": "Peter Otieno",
+      "visit": "26 Nov 2026"
+    }
+  ],
+  "feedback_due": {
+    "request_id": 12,
+    "number": "FSJ-202610-0012",
+    "type": "Service",
+    "unit": "Develon DX225"
+  }
+}

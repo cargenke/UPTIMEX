@@ -1,0 +1,18 @@
+{
+  "token": "<redacted-secret>",
+  "token_type": "Bearer",
+  "expires_at": "2026-12-12T09:35:11+03:00",
+  "technician": {
+    "user_id": 270,
+    "technician_id": 1,
+    "name": "<redacted:name>",
+    "email": "<redacted:email>",
+    "phone": "",
+    "employee_code": "123",
+    "service_area": "",
+    "working_hours": {
+      "start": "08:00",
+      "end": "17:30"
+    }
+  }
+}

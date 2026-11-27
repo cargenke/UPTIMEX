@@ -1,0 +1,79 @@
+{
+  "unit": {
+    "id": 7,
+    "name": "Develon DX225",
+    "line": "DEVELON",
+    "line_key": "DEVELON",
+    "manufacturer": "Develon",
+    "model": "DX225",
+    "serial_number": "SD200",
+    "site": "Mlolongo quarry, Athi River",
+    "installed_on": "3 Feb 2024",
+    "open_requests": 1,
+    "amc": {
+      "label": "AMC-2026-014",
+      "until": "2027-11-11"
+    }
+  },
+  "units_default": {
+    "code": "DX225",
+    "name": "Develon DX225"
+  },
+  "unit_lines": [
+    "DEVELON",
+    "TVS"
+  ],
+  "request_types": [
+    {
+      "key": "service",
+      "label": "Service",
+      "hint": "Routine service",
+      "opens_amc_packages": false,
+      "searches_units": false,
+      "asks_billing": true
+    },
+    {
+      "key": "repair",
+      "label": "Repair",
+      "hint": "Something is wrong",
+      "opens_amc_packages": false,
+      "searches_units": false,
+      "asks_billing": true
+    },
+    {
+      "key": "units",
+      "label": "Units",
+      "hint": "Another one like this",
+      "opens_amc_packages": false,
+      "searches_units": true,
+      "asks_billing": false
+    },
+    {
+      "key": "amc",
+      "label": "Annual Maintenance Contract",
+      "hint": "This unit is under an AMC until 11 Nov 2027.",
+      "opens_amc_packages": true,
+      "searches_units": false,
+      "asks_billing": false
+    }
+  ],
+  "history": [
+    {
+      "id": 31,
+      "number": "FSJ-202611-0031",
+      "type": "Repair",
+      "is_parts": false,
+      "is_breakdown": true,
+      "unit": "Develon DX225 (SD200)",
+      "is_amc": false,
+      "status": "Visit booked",
+      "tone": "booked",
+      "billing": "paid",
+      "raised_on": "20 Nov 2026",
+      "raised_by": "You",
+      "by_staff": false,
+      "technician": "Peter Otieno",
+      "visit": "26 Nov 2026"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "branches": [
+    {
+      "value": "Nairobi",
+      "label": "Nairobi HQ"
+    },
+    {
+      "value": "Mombasa",
+      "label": "Mombasa"
+    }
+  ],
+  "classifications": [
+    {
+      "value": 2,
+      "label": "Service visit"
+    }
+  ],
+  "default_phone": "0700 000 000"
+}

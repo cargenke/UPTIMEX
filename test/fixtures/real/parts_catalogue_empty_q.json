@@ -1,0 +1,8 @@
+{
+  "message": "The q field is required.",
+  "errors": {
+    "q": [
+      "The q field is required."
+    ]
+  }
+}
