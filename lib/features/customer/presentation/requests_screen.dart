@@ -10,19 +10,30 @@ import 'package:uptimex/core/widgets/error_view.dart';
 import 'package:uptimex/core/widgets/skeleton.dart';
 import 'package:uptimex/features/customer/application/customer_providers.dart';
 import 'package:uptimex/features/customer/presentation/customer_widgets.dart';
+import 'package:uptimex/features/customer/presentation/raise_request_screen.dart';
 import 'package:uptimex/l10n/app_localizations.dart';
 import 'package:uptimex/router.dart';
 
-/// My requests: Open and Closed tabs, 20 a page, newest first.
-class RequestsScreen extends StatelessWidget {
-  const RequestsScreen({super.key});
+/// My requests: Open and Closed tabs, 20 a page, newest first, and "Request help".
+class RequestsScreen extends ConsumerWidget {
+  const RequestsScreen({this.showClosed = false, super.key});
+
+  /// Opens on the Closed list (e.g. from Home's "Done in 90 days").
+  final bool showClosed;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return DefaultTabController(
       length: 2,
+      initialIndex: showClosed ? 1 : 0,
       child: Scaffold(
+        floatingActionButton: FloatingActionButton.extended(
+          key: const Key('requests.requestHelp'),
+          onPressed: () => openRequestHelp(context, ref),
+          icon: const Icon(LucideIcons.lifeBuoy),
+          label: Text(l10n.requestHelp),
+        ),
         appBar: AppBar(
           title: Text(l10n.navRequests),
           bottom: TabBar(
@@ -63,7 +74,8 @@ class _RequestsList extends ConsumerWidget {
         child: ListView(
           key: Key('requests.${tab.name}'),
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          // Room at the bottom so "Request help" never covers the last request.
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.lg + 72),
           children: [
             const CustomerOfflineBanner(),
             ...switch (list) {

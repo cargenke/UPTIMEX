@@ -1535,6 +1535,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestTypeLater => 'Coming to the app soon. Use the web portal or call your branch for now.';
 
   @override
+  String get requestHelp => 'Request help';
+
+  @override
+  String get raiseUnitTitle => 'Unit';
+
+  @override
+  String get raisePickUnit => 'Choose the unit';
+
+  @override
+  String get raiseUnitRequired => 'Choose the unit you need help with.';
+
+  @override
+  String get raiseChangeUnit => 'Change';
+
+  @override
+  String get raiseTypeTitle => 'What do you need help with?';
+
+  @override
+  String get raiseNoTypes => 'Requests can\'t be raised for this unit in the app. Call your Car & General branch.';
+
+  @override
+  String get unitPickerTitle => 'Which unit?';
+
+  @override
   String raiseTitle(String type) {
     return '$type request';
   }

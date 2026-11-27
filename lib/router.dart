@@ -55,6 +55,7 @@ abstract final class AppRoutes {
   static const customerUnitPath = '/c/unit/:id';
   static const customerRaisePath = '/c/unit/:id/raise/:type';
   static const customerRequestPath = '/c/request/:id';
+  static const customerRequestHelpPath = '/c/request-help';
   static const customerAmcPath = '/c/unit/:id/amc';
   static const customerUnitsPath = '/c/unit/:id/units';
   static const customerOrderUnits = '/c/order-units';
@@ -70,6 +71,16 @@ abstract final class AppRoutes {
   static String customerRaise(String unitId, String type) =>
       '${customerUnit(unitId)}/raise/${Uri.encodeComponent(type)}';
   static String customerRequest(String id) => '/c/request/${Uri.encodeComponent(id)}';
+
+  /// "Request help" (the web portal's requests/new); [unit] and [type] fill it in.
+  static String customerRequestHelp({String? unit, String? type}) {
+    final query = {'unit': ?unit, 'type': ?type};
+    return Uri(path: customerRequestHelpPath, queryParameters: query.isEmpty ? null : query).toString();
+  }
+
+  /// My requests, on the Open or Closed list.
+  static String customerRequestsShowing({required bool closed}) =>
+      Uri(path: customerRequests, queryParameters: {'show': closed ? 'closed' : 'open'}).toString();
   static String customerEquipmentOnLine(String line) =>
       Uri(path: customerEquipment, queryParameters: {'line': line}).toString();
 
@@ -123,7 +134,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           StatefulShellBranch(
-            routes: [GoRoute(path: AppRoutes.customerRequests, builder: (_, _) => const RequestsScreen())],
+            routes: [
+              GoRoute(
+                path: AppRoutes.customerRequests,
+                builder: (_, state) => RequestsScreen(
+                  key: ValueKey(state.uri.queryParameters['show']),
+                  showClosed: state.uri.queryParameters['show'] == 'closed',
+                ),
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: AppRoutes.customerProfile, builder: (_, _) => const CustomerProfileScreen())],
@@ -139,7 +158,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.customerRaisePath,
         parentNavigatorKey: _rootKey,
         builder: (_, state) =>
-            RaiseRequestScreen(unitId: state.pathParameters['id'] ?? '', type: state.pathParameters['type'] ?? ''),
+            RaiseRequestScreen(unitId: state.pathParameters['id'], type: state.pathParameters['type']),
+      ),
+      GoRoute(
+        path: AppRoutes.customerRequestHelpPath,
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => RaiseRequestScreen(
+          unitId: state.uri.queryParameters['unit'],
+          type: state.uri.queryParameters['type'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.customerOrderParts,

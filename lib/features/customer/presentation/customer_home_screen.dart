@@ -15,6 +15,7 @@ import 'package:uptimex/features/auth/application/auth_controller.dart';
 import 'package:uptimex/features/customer/application/customer_providers.dart';
 import 'package:uptimex/features/customer/domain/customer_models.dart';
 import 'package:uptimex/features/customer/presentation/customer_widgets.dart';
+import 'package:uptimex/features/customer/presentation/raise_request_screen.dart';
 import 'package:uptimex/l10n/app_localizations.dart';
 import 'package:uptimex/router.dart';
 
@@ -57,7 +58,7 @@ class CustomerHomeScreen extends ConsumerWidget {
           children: [
             const CustomerOfflineBanner(),
             ...switch (overview) {
-              AsyncValue(value: final o?) => _content(context, l10n, o, me),
+              AsyncValue(value: final o?) => _content(context, ref, l10n, o, me),
               AsyncValue(error: final e?) => [ErrorView(error: e, onRetry: () => unawaited(_refresh(ref)))],
               _ => const [SkeletonJobCard(tall: true), SizedBox(height: AppSpacing.md), SkeletonJobCard()],
             },
@@ -67,12 +68,27 @@ class CustomerHomeScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _content(BuildContext context, AppLocalizations l10n, CustomerOverview o, CustomerMe? me) {
+  List<Widget> _content(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    CustomerOverview o,
+    CustomerMe? me,
+  ) {
     const gap = SizedBox(height: AppSpacing.lg);
     final muted = context.brandColors.mutedText;
     final theme = Theme.of(context);
     final feedback = o.feedbackDue;
     return [
+      // The web portal's "Request help": the main thing customers come for.
+      FilledButton.icon(
+        key: const Key('home.requestHelp'),
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(AppSizes.primaryButtonHeight)),
+        onPressed: () => openRequestHelp(context, ref),
+        icon: const Icon(LucideIcons.lifeBuoy, size: 20),
+        label: Text(l10n.requestHelp),
+      ),
+      gap,
       _Counts(overview: o),
       if (me?.canOrderParts ?? false) ...[
         gap,
@@ -161,12 +177,21 @@ class _Counts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final open = AppRoutes.customerRequestsShowing(closed: false);
+    // Each tile opens its list, as on the web portal; breakdowns turn red when any are open.
     final tiles = [
-      (l10n.homeUnits, overview.units, LucideIcons.cog),
-      (l10n.homeOpenRequests, overview.openRequests, LucideIcons.messagesSquare),
-      (l10n.homeOpenBreakdowns, overview.openBreakdowns, LucideIcons.siren),
-      (l10n.homeCompleted90, overview.completed90Days, LucideIcons.circleCheck),
+      (l10n.homeUnits, overview.units, LucideIcons.cog, AppRoutes.customerEquipment, false),
+      (l10n.homeOpenRequests, overview.openRequests, LucideIcons.messagesSquare, open, false),
+      (l10n.homeOpenBreakdowns, overview.openBreakdowns, LucideIcons.siren, open, overview.openBreakdowns > 0),
+      (
+        l10n.homeCompleted90,
+        overview.completed90Days,
+        LucideIcons.circleCheck,
+        AppRoutes.customerRequestsShowing(closed: true),
+        false,
+      ),
     ];
+    final alert = theme.colorScheme.error;
     // Tile height follows the text size (a fixed aspect ratio overflowed on small
     // phones and with large text).
     final scale = MediaQuery.textScalerOf(context);
@@ -180,26 +205,43 @@ class _Counts extends StatelessWidget {
         mainAxisExtent: AppSpacing.md * 2 + scale.scale(30) + scale.scale(18) + 4,
       ),
       children: [
-        for (final (label, value, icon) in tiles)
+        for (final (label, value, icon, route, urgent) in tiles)
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: MergeSemantics(
-                child: Row(
-                  children: [
-                    Icon(icon, size: 20, color: context.brandColors.mutedText),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('$value', style: theme.textTheme.titleLarge),
-                          Text(label, style: theme.textTheme.bodySmall, overflow: TextOverflow.ellipsis),
-                        ],
-                      ),
+            key: Key('home.count.$label'),
+            shape: urgent
+                ? RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    side: BorderSide(color: alert),
+                  )
+                : null,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              onTap: () => context.go(route),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: MergeSemantics(
+                  child: Semantics(
+                    button: true,
+                    child: Row(
+                      children: [
+                        Icon(icon, size: 20, color: urgent ? alert : context.brandColors.mutedText),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                '$value',
+                                style: theme.textTheme.titleLarge?.copyWith(color: urgent ? alert : null),
+                              ),
+                              Text(label, style: theme.textTheme.bodySmall, overflow: TextOverflow.ellipsis),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),

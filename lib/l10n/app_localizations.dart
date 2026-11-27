@@ -2689,6 +2689,54 @@ abstract class AppLocalizations {
   /// **'Coming to the app soon. Use the web portal or call your branch for now.'**
   String get requestTypeLater;
 
+  /// No description provided for @requestHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Request help'**
+  String get requestHelp;
+
+  /// No description provided for @raiseUnitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get raiseUnitTitle;
+
+  /// No description provided for @raisePickUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the unit'**
+  String get raisePickUnit;
+
+  /// No description provided for @raiseUnitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the unit you need help with.'**
+  String get raiseUnitRequired;
+
+  /// No description provided for @raiseChangeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get raiseChangeUnit;
+
+  /// No description provided for @raiseTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need help with?'**
+  String get raiseTypeTitle;
+
+  /// No description provided for @raiseNoTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests can\'t be raised for this unit in the app. Call your Car & General branch.'**
+  String get raiseNoTypes;
+
+  /// No description provided for @unitPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which unit?'**
+  String get unitPickerTitle;
+
   /// No description provided for @raiseTitle.
   ///
   /// In en, this message translates to:

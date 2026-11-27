@@ -917,6 +917,14 @@
     }
   },
   "requestTypeLater": "Coming to the app soon. Use the web portal or call your branch for now.",
+  "requestHelp": "Request help",
+  "raiseUnitTitle": "Unit",
+  "raisePickUnit": "Choose the unit",
+  "raiseUnitRequired": "Choose the unit you need help with.",
+  "raiseChangeUnit": "Change",
+  "raiseTypeTitle": "What do you need help with?",
+  "raiseNoTypes": "Requests can't be raised for this unit in the app. Call your Car & General branch.",
+  "unitPickerTitle": "Which unit?",
   "raiseTitle": "{type} request",
   "@raiseTitle": {
     "placeholders": {

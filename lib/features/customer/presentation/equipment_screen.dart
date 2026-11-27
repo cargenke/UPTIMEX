@@ -159,7 +159,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                   ),
                 ],
                 AsyncValue(value: final p?) => [
-                  for (final u in p.items) _UnitTile(unit: u),
+                  for (final u in p.items) UnitTile(unit: u),
                   if (p.loadingMore)
                     const Padding(
                       padding: EdgeInsets.all(AppSpacing.lg),
@@ -179,10 +179,13 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   }
 }
 
-class _UnitTile extends StatelessWidget {
-  const _UnitTile({required this.unit});
+/// A unit row: name, line · model · serial, site, AMC and open requests. Opens the
+/// unit page, or calls [onTap] (the unit picker).
+class UnitTile extends StatelessWidget {
+  const UnitTile({required this.unit, this.onTap, super.key});
 
   final EquipmentUnit unit;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +197,7 @@ class _UnitTile extends StatelessWidget {
       key: Key('unit.${u.id}'),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.card),
-        onTap: () => context.push(AppRoutes.customerUnit(u.id)),
+        onTap: onTap ?? () => context.push(AppRoutes.customerUnit(u.id)),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(

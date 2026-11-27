@@ -214,6 +214,96 @@ void main() {
     expect(find.byKey(const Key('raise.body')), findsNothing);
   });
 
+  group('Request help', () {
+    testWidgets('from Home: pick the unit, choose Repair, then the form; sent on that unit', (tester) async {
+      final router = await open(tester, AppRoutes.customerHome);
+      await tester.tap(find.byKey(const Key('home.requestHelp')));
+      await settle(tester);
+      expect(find.text('What do you need help with?'), findsNothing); // no unit yet
+      await tester.tap(find.byKey(const Key('raise.pickUnit')));
+      await settle(tester);
+      expect(find.text('Which unit?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('unitPicker.unit.7')));
+      await settle(tester);
+      expect(find.byKey(const Key('raise.unit')), findsOneWidget);
+      expect(find.byKey(const Key('raise.description')), findsNothing); // no type yet
+
+      await tester.tap(find.byKey(const Key('raise.type.repair')));
+      await settle(tester);
+      expect(find.byKey(const Key('raise.machineDown')), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('raise.description')), 'Hydraulic leak on the boom arm');
+      await tester.ensureVisible(find.text('Use my AMC'));
+      await tester.tap(find.text('Use my AMC'));
+      await settle(tester, 2);
+      await tester.ensureVisible(find.byKey(const Key('raise.submit')));
+      await tester.tap(find.byKey(const Key('raise.submit')));
+      await settle(tester);
+      final body = json(sent('POST', '/requests').single)! as Map<String, dynamic>;
+      expect((body['equipment_id'], body['type'], body['billing']), (7, 'repair', 'amc'));
+      expect(router.state.uri.path, AppRoutes.customerRequest('31'));
+    });
+
+    testWidgets('a customer with one unit skips the picker', (tester) async {
+      final one = fx('equipment.json');
+      one['data'] = [(one['data'] as List).first];
+      one['meta'] = {'current_page': 1, 'last_page': 1, 'per_page': 25, 'total': 1};
+      routes['GET /equipment'] = (_) => ok(one);
+      await open(tester, AppRoutes.customerRequestHelp());
+      expect(find.byKey(const Key('raise.pickUnit')), findsNothing);
+      expect(find.byKey(const Key('raise.unit')), findsOneWidget);
+      expect(find.byKey(const Key('raise.type.service')), findsOneWidget);
+    });
+
+    testWidgets('from a unit card: filled in; changing the type keeps what was typed', (tester) async {
+      await open(tester, AppRoutes.customerRaise('7', 'service'));
+      expect(find.text('Service request'), findsOneWidget);
+      expect(find.byKey(const Key('raise.unit')), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('raise.description')), 'Engine makes a knocking noise');
+      await tester.tap(find.byKey(const Key('raise.type.repair')));
+      await settle(tester);
+      expect(find.text('Repair request'), findsOneWidget);
+      expect(find.text('Engine makes a knocking noise'), findsOneWidget);
+    });
+
+    testWidgets('AMC opens its own packages screen, as on the web portal', (tester) async {
+      final router = await open(tester, AppRoutes.customerRequestHelp(unit: '7'));
+      await tester.tap(find.byKey(const Key('raise.type.amc')));
+      await settle(tester);
+      expect(router.state.uri.path, AppRoutes.customerAmc('7'));
+    });
+
+    testWidgets('the Requests tab has Request help too', (tester) async {
+      await open(tester, AppRoutes.customerRequests);
+      await tester.tap(find.byKey(const Key('requests.requestHelp')));
+      await settle(tester);
+      expect(find.byKey(const Key('raise.pickUnit')), findsOneWidget);
+    });
+
+    testWidgets('a customer with no equipment goes straight to Order parts', (tester) async {
+      final me = fx('me.json')..['parts_by_product_line'] = true;
+      routes['GET /me'] = (_) => ok(me);
+      final router = await open(tester, AppRoutes.customerRequests);
+      await tester.tap(find.byKey(const Key('requests.requestHelp')));
+      await settle(tester);
+      expect(router.state.uri.path, AppRoutes.customerOrderParts);
+    });
+  });
+
+  testWidgets('Home counts open their lists; Done opens Closed', (tester) async {
+    final router = await open(tester, AppRoutes.customerHome);
+    await tester.tap(find.byKey(const Key('home.count.Done in 90 days')));
+    await settle(tester);
+    expect(router.state.uri.queryParameters['show'], 'closed');
+    final tabs = tester.widget<TabBar>(find.byType(TabBar));
+    expect(DefaultTabController.of(tester.element(find.byWidget(tabs))).index, 1);
+
+    router.go(AppRoutes.customerHome);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('home.count.Breakdowns')));
+    await settle(tester);
+    expect(router.state.uri.queryParameters['show'], 'open');
+  });
+
   testWidgets('the server asks for billing the unit page did not: the choice appears with its message', (
     tester,
   ) async {
